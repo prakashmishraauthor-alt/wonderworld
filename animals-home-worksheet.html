@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where Do Baby Animals Live? - Wonder World Kids Learning</title>
+  <style>
+    /* Screen & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+      background-color: #f4f7f9;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Screen-only control bar */
+    .no-print-bar {
+      width: 100%;
+      max-width: 800px;
+      background: #ffffff;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-print {
+      background-color: #2b7de9;
+      color: white;
+    }
+
+    .btn-yt {
+      background-color: #ff0000;
+      color: white;
+    }
+
+    /* Printable Sheet Container (A4 / Letter proportion) */
+    .sheet {
+      width: 100%;
+      max-width: 800px;
+      background: #ffffff;
+      padding: 35px 40px;
+      border: 3px solid #222;
+      border-radius: 16px;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px dashed #444;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .student-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* Matching Grid */
+    .matching-area {
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0;
+    }
+
+    .column {
+      width: 36%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .col-title {
+      text-align: center;
+      font-size: 18px;
+      text-decoration: underline;
+      margin-bottom: 4px;
+    }
+
+    .item-card {
+      border: 2px solid #222;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 74px;
+    }
+
+    .item-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon {
+      font-size: 32px;
+      filter: grayscale(100%); /* Keeps printing ink-friendly */
+    }
+
+    .label-en {
+      font-size: 16px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .label-hi {
+      font-size: 14px;
+      color: #333;
+      display: block;
+    }
+
+    /* Dots for drawing lines */
+    .dot {
+      width: 14px;
+      height: 14px;
+      background-color: #111;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Bonus Box */
+    .bonus-box {
+      border: 2px dashed #222;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 20px;
+      background-color: #fafafa;
+    }
+
+    .bonus-box h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .bonus-box ul {
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid #ccc;
+      text-align: center;
+      font-size: 13px;
+      color: #333;
+    }
+
+    /* Print Rules */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .no-print-bar {
+        display: none;
+      }
+      .sheet {
+        border: 2px solid #000;
+        max-width: 100%;
+        padding: 20px 25px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Action Bar -->
+  <div class="no-print-bar">
+    <button class="btn btn-print" onclick="window.print()">🖨️ Print Worksheet</button>
+    <a class="btn btn-yt" href="https://www.youtube.com/channel/UCjmHB0g1Aib9y4EXKZzDphw" target="_blank">
+      ▶ Watch on Wonder World Kids Learning
+    </a>
+  </div>
+
+  <!-- Printable Worksheet -->
+  <div class="sheet">
+    <header>
+      <h1>🐾 Where Do Baby Animals Live? 🐾</h1>
+      <p class="subtitle">Draw a line from each baby animal to its cozy home!</p>
+      <div class="student-info">
+        <span>Name: ________________________</span>
+        <span>Date: ______________</span>
+      </div>
+    </header>
+
+    <div class="matching-area">
+      <!-- Left Column: Animals -->
+      <div class="column">
+        <div class="col-title">Baby Animals</div>
+
+        <div class="item-card">
+          <div class="item-content">
+            <span class="icon">🐝</span>
+            <div>
+              <span class="label-en">Busy Bee</span>
+              <span class="label-hi">मधुमक्खी</span>
+            </div>
+          </div>
+          <span class="dot"></span>
+        </div>
+
+        <div class="item-card">
+          <div class="item-content">
+            <span class="icon">🐦</span>
+            <div>
+              <span class="label-en">Little Bird</span>
+              <span class="label-hi">छोटी चिड़िया</span>
+            </div>
+          </div>
+          <span class="dot"></span>
+        </div>
+
+        <div class="item-card">
+          <div class="item-content">
+            <span class="icon">🐶</span>
+            <div>
+              <span class="label-en">Playful Puppy</span>
+              <span class="label-hi">नन्हा पिल्ला</span>
+            </div>
+          </div>
+          <span class="dot"></span>
+        </div>
+
+        <div class="item-card">
+          <div class="item-content">
+            <span class="icon">🐟</span>
+            <div>
+              <span class="label-en">Happy Fish</span>
+              <span class="label-hi">नन्ही मछली</span>
+            </div>
+          </div>
+          <span class="dot"></span>
+        </div>
+
+        <div class="item-card">
+          <div class="item-content">
+            <span class="icon">🐰</span>
+            <div>
+              <span class="label-en">Fluffy Bunny</span>
+              <span class="label-hi">प्यारा खरगोश</span>
+            </div>
+          </div>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <!-- Right Column: Shuffled Homes -->
+      <div class="column">
+        <div class="col-title">Cozy Homes</div>
+
+        <div class="item-card">
+          <span class="dot"></span>
+          <div class="item-content">
+            <span class="icon">🌊</span>
+            <div>
+              <span class="label-en">Water Pond</span>
+              <span class="label-hi">पानी / तालाब</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <span class="dot"></span>
+          <div class="item-content">
+            <span class="icon">🕳️</span>
+            <div>
+              <span class="label-en">Burrow</span>
+              <span class="label-hi">बिल</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <span class="dot"></span>
+          <div class="item-content">
+            <span class="icon">🍯</span>
+            <div>
+              <span class="label-en">Beehive</span>
+              <span class="label-hi">मधुमक्खी का छत्ता</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <span class="dot"></span>
+          <div class="item-content">
+            <span class="icon">🪺</span>
+            <div>
+              <span class="label-en">Tree Nest</span>
+              <span class="label-hi">घोंसला</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <span class="dot"></span>
+          <div class="item-content">
+            <span class="icon">🏠</span>
+            <div>
+              <span class="label-en">Doghouse</span>
+              <span class="label-hi">कुत्ते का घर</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bonus Activity -->
+    <div class="bonus-box">
+      <h3>🌟 Bonus Challenge!</h3>
+      <ul>
+        <li>Can you make the sound each baby animal makes? (Buzz, Tweet, Woof, Blub, Hop!)</li>
+        <li>Circle your favorite animal and draw a star next to its home.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Watch more learning songs & play interactive games on YouTube: <strong>wonder world kids learning</strong>
+    </footer>
+  </div>
+
+</body>
+</html>
