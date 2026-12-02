@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilingual ABC &amp; Hindi Tracing Cards — Little Wonder World</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #1e293b;
+      padding: 20px;
+    }
+
+    /* Top Navigation & Print Bar (Hidden when printing) */
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 20px auto;
+      background-color: #131826;
+      border: 1px solid #262f45;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .btn-print {
+      background-color: #fbbf24;
+      color: #0f172a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background-color: #f59e0b;
+    }
+
+    /* Printable A4 Sheet */
+    .sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 3px dashed #cbd5e1;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #b45309;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .name-row span {
+      border-bottom: 2px solid #94a3b8;
+      display: inline-block;
+      width: 180px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f172a;
+      background-color: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Tracing Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emoji-box {
+      font-size: 36px;
+      width: 54px;
+      height: 54px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .word-info h3 {
+      font-size: 16px;
+      color: #0f172a;
+    }
+
+    .word-info p {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    .trace-box {
+      font-size: 42px;
+      font-weight: bold;
+      color: transparent;
+      -webkit-text-stroke: 2px #94a3b8;
+      letter-spacing: 6px;
+      border-bottom: 2px dashed #cbd5e1;
+      padding: 0 8px;
+    }
+
+    /* Number Row */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .num-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .num-trace {
+      font-size: 40px;
+      font-weight: bold;
+      color: transparent;
+      -webkit-text-stroke: 2px #94a3b8;
+      line-height: 1.1;
+    }
+
+    .num-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .dots {
+      font-size: 12px;
+      color: #f59e0b;
+      margin-top: 4px;
+      letter-spacing: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 2px dashed #cbd5e1;
+      padding-top: 12px;
+    }
+
+    /* Clean Print Styling */
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        box-shadow: none;
+        padding: 16px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <div class="toolbar">
+    <a href="index.html" class="btn-back">← Back to Little Wonder World</a>
+    <button onclick="window.print()" class="btn-print">🖨️ Print Free Worksheet</button>
+  </div>
+
+  <!-- Printable Sheet -->
+  <div class="sheet">
+    <div class="header">
+      <span class="badge">LITTLE WONDER WORLD • BILINGUAL EDITION</span>
+      <h1>🔤 English &amp; Hindi Tracing Cards</h1>
+      <p>Say the word out loud in English and Hindi, then trace inside the hollow letters!</p>
+    </div>
+
+    <div class="name-row">
+      <div>Name: <span></span></div>
+      <div>Date: <span></span></div>
+    </div>
+
+    <div class="section-title">Part 1: Trace the Letters (A–D &amp; अ–ई)</div>
+    <div class="grid">
+      <!-- Card A -->
+      <div class="card">
+        <div class="card-left">
+          <div class="emoji-box">🍎</div>
+          <div class="word-info">
+            <h3>A is for Apple</h3>
+            <p>अ से अनार (Anaar)</p>
+          </div>
+        </div>
+        <div class="trace-box">Aa अ</div>
+      </div>
+
+      <!-- Card B -->
+      <div class="card">
+        <div class="card-left">
+          <div class="emoji-box">🥭</div>
+          <div class="word-info">
+            <h3>B is for Ball</h3>
+            <p>आ से आम (Aam)</p>
+          </div>
+        </div>
+        <div class="trace-box">Bb आ</div>
+      </div>
+
+      <!-- Card C -->
+      <div class="card">
+        <div class="card-left">
+          <div class="emoji-box">🐱</div>
+          <div class="word-info">
+            <h3>C is for Cat</h3>
+            <p>इ से इमली (Imli)</p>
+          </div>
+        </div>
+        <div class="trace-box">Cc इ</div>
+      </div>
+
+      <!-- Card D -->
+      <div class="card">
+        <div class="card-left">
+          <div class="emoji-box">🐶</div>
+          <div class="word-info">
+            <h3>D is for Dog</h3>
+            <p>ई से ईख (Eekh)</p>
+          </div>
+        </div>
+        <div class="trace-box">Dd ई</div>
+      </div>
+    </div>
+
+    <div class="section-title">Part 2: Count the Stars &amp; Trace Numbers (1–5)</div>
+    <div class="numbers-grid">
+      <div class="num-card">
+        <div class="num-trace">1 १</div>
+        <div class="num-label">One • एक</div>
+        <div class="dots">★</div>
+      </div>
+      <div class="num-card">
+        <div class="num-trace">2 २</div>
+        <div class="num-label">Two • दो</div>
+        <div class="dots">★★</div>
+      </div>
+      <div class="num-card">
+        <div class="num-trace">3 ३</div>
+        <div class="num-label">Three • तीन</div>
+        <div class="dots">★★★</div>
+      </div>
+      <div class="num-card">
+        <div class="num-trace">4 ४</div>
+        <div class="num-label">Four • चार</div>
+        <div class="dots">★★★★</div>
+      </div>
+      <div class="num-card">
+        <div class="num-trace">5 ५</div>
+        <div class="num-label">Five • पाँच</div>
+        <div class="dots">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Watch more learning songs on YouTube: <strong>@wonderworldkidslearning</strong> • Little Wonder World
+    </div>
+  </div>
+
+</body>
+</html>
+Step 2: Add Card 3 to your index.html grid
+In your index.html, find Card 2: Healthy Habits Star Chart and paste this Card 3 right below it (before the closing </div> of your worksheet grid):
+
+  <!-- Card 3: Bilingual ABC & Hindi Tracing -->
+  <div style="background-color: #131826; border: 1px solid #262f45; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <span style="display: inline-block; padding: 4px 10px; background-color: #1e293b; color: #c084fc; border-radius: 999px; font-size: 11px; font-weight: bold; margin-bottom: 12px;">
+        FREE SAMPLE • BILINGUAL
+      </span>
+      <h3 style="color: #ffffff; font-size: 20px; margin-bottom: 8px;">🔤 English &amp; Hindi Tracing Cards</h3>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.5; margin-bottom: 20px;">
+        Trace hollow letters (A–D, अ–ई) and count stars from 1 to 5 in both English and Hindi!
+      </p>
+    </div>
+    <a href="abc-hindi-tracing.html" style="display: block; text-align: center; padding: 12px; background-color: #c084fc; color: #0f172a; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 14px;">
+      🖨️ Open &amp; Print Free Sheet
+    </a>
+  </div>
