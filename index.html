@@ -82,17 +82,9 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .animate-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    .animate-glow {
-      animation: pulseGlow 3s ease-in-out infinite;
-    }
-
-    .animate-pop {
-      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     /* Playful Tactile Buttons */
     .btn-wonder {
@@ -191,7 +183,7 @@
       100% { transform: translateY(-420px); }
     }
 
-    /* Print Styling for Certificate */
+    /* Print Styling for Certificate & Printables */
     @media print {
       body * { visibility: hidden; }
       #printable-area, #printable-area * { visibility: visible; }
@@ -202,8 +194,9 @@
         color: #0F172A !important;
         padding: 32px;
         display: flex !important;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
+        overflow: visible;
       }
     }
   </style>
@@ -214,293 +207,168 @@
   <div id="starfield" class="starfield" aria-hidden="true"></div>
 
   <!-- Toast Notification Stack -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. CLEAN 4-DESTINATION STICKY HEADER                                  -->
+  <!-- STICKY HEADER WITH 4 MAIN DESTINATIONS + HOME + SYNCED STARS         -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      <!-- Brand Logo (Navigates to Home) -->
+  <header class="sticky top-0 z-40 bg-slate-950/88 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
       <button onclick="navigateTo('home')" class="flex items-center gap-3 group text-left">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-400 flex items-center justify-center text-slate-950 text-xl font-bold shadow-lg group-hover:rotate-6 transition-transform shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-400 flex items-center justify-center text-slate-950 text-xl font-bold shadow-lg group-hover:rotate-6 transition-transform">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
         </div>
         <div>
-          <span class="font-fredoka text-lg sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-amber-300 via-sky-300 to-purple-300 bg-clip-text text-transparent block leading-none">
+          <span class="font-fredoka text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-amber-300 via-sky-300 to-purple-300 bg-clip-text text-transparent">
             Little Wonder World
           </span>
-          <span class="hidden sm:block text-[10px] text-slate-400 font-bold tracking-widest uppercase mt-1">
-            Play • Create • Print • Grow
+          <span class="hidden sm:block text-[11px] text-slate-400 font-semibold tracking-wider uppercase">
+            Ages 2–7 • Interactive &amp; Free Printables
           </span>
         </div>
       </button>
 
-      <!-- 4 Main Destination Pills (Desktop) -->
-      <nav class="hidden lg:flex items-center bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/80 gap-1" aria-label="Main Destinations">
-        <button data-nav="play" onclick="navigateTo('play')" class="nav-dest-btn px-4 py-2 rounded-xl font-fredoka text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-          <i class="fa-solid fa-gamepad mr-1.5 text-amber-400"></i>Play &amp; Learn
+      <!-- 4 Main Destinations + Home -->
+      <nav aria-label="Main Destinations" class="flex items-center flex-wrap bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/80 gap-1">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-dest-btn px-3 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold transition bg-amber-400 text-slate-950">
+          Home
         </button>
-        <button data-nav="create" onclick="navigateTo('create')" class="nav-dest-btn px-4 py-2 rounded-xl font-fredoka text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-          <i class="fa-solid fa-palette mr-1.5 text-emerald-400"></i>Create &amp; Explore
+        <button data-nav="play" onclick="navigateTo('play')" class="nav-dest-btn px-3 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white">
+          <i class="fa-solid fa-gamepad mr-1 text-amber-300"></i>Play &amp; Learn
         </button>
-        <button data-nav="store" onclick="navigateTo('store')" class="nav-dest-btn px-4 py-2 rounded-xl font-fredoka text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-          <i class="fa-solid fa-print mr-1.5 text-rose-400"></i>Printables Store
+        <button data-nav="create" onclick="navigateTo('create')" class="nav-dest-btn px-3 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white">
+          <i class="fa-solid fa-palette mr-1 text-emerald-300"></i>Create &amp; Explore
         </button>
-        <button data-nav="parents" onclick="navigateTo('parents')" class="nav-dest-btn px-4 py-2 rounded-xl font-fredoka text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-          <i class="fa-solid fa-heart mr-1.5 text-purple-400"></i>Parent's Corner
+        <button data-nav="store" onclick="navigateTo('store')" class="nav-dest-btn px-3 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white">
+          <i class="fa-solid fa-file-pdf mr-1 text-sky-300"></i>Printables Store
+        </button>
+        <button data-nav="parents" onclick="navigateTo('parents')" class="nav-dest-btn px-3 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white">
+          <i class="fa-solid fa-shield-heart mr-1 text-purple-300"></i>Parent's Corner
         </button>
       </nav>
 
-      <!-- Right Controls: Live Wonder Stars (Starts at 0) & Cart Button -->
-      <div class="flex items-center gap-2.5">
-        <div title="Total Wonder Stars Earned" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-amber-300 font-fredoka font-semibold text-sm">
-          <i class="fa-solid fa-star text-amber-400"></i>
-          <span id="header-stars-count">0</span>
-        </div>
-
-        <button onclick="toggleCart(true)" class="btn-wonder relative px-3.5 sm:px-4 py-2.5 rounded-2xl bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2">
-          <i class="fa-solid fa-basket-shopping"></i>
-          <span class="hidden sm:inline">Cart</span>
-          <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-xs font-extrabold rounded-full bg-rose-500 text-white">
-            0
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile / Tablet 4-Destination Bar -->
-    <div class="lg:hidden border-t border-slate-800/80 bg-slate-950/95 px-2 py-2 flex items-center justify-around gap-1 overflow-x-auto">
-      <button data-nav="play" onclick="navigateTo('play')" class="nav-dest-btn whitespace-nowrap px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold text-slate-300">
-        <i class="fa-solid fa-gamepad mr-1 text-amber-400"></i>Play
-      </button>
-      <button data-nav="create" onclick="navigateTo('create')" class="nav-dest-btn whitespace-nowrap px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold text-slate-300">
-        <i class="fa-solid fa-palette mr-1 text-emerald-400"></i>Create
-      </button>
-      <button data-nav="store" onclick="navigateTo('store')" class="nav-dest-btn whitespace-nowrap px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold text-slate-300">
-        <i class="fa-solid fa-print mr-1 text-rose-400"></i>Store
-      </button>
-      <button data-nav="parents" onclick="navigateTo('parents')" class="nav-dest-btn whitespace-nowrap px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold text-slate-300">
-        <i class="fa-solid fa-heart mr-1 text-purple-400"></i>Parents
+      <!-- Synced Wonder Stars Counter (Starts at 0) -->
+      <button onclick="navigateTo('parents')" title="View Progress in Parent's Corner" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900 border border-amber-400/40 text-amber-300 font-fredoka font-bold text-sm hover:border-amber-400 transition">
+        <i class="fa-solid fa-star text-amber-400"></i>
+        <span id="header-stars-count">0</span>
+        <span class="hidden sm:inline text-xs text-slate-400 font-nunito">Stars</span>
       </button>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: STREAMLINED HOME VIEW                                         -->
+  <!-- VIEW 1: HOME OVERVIEW (4-DESTINATION HIERARCHY)                      -->
   <!-- ===================================================================== -->
-  <main id="view-home" class="view-section relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
-    <!-- Clean Hero Section -->
-    <section class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/90 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold">
+  <section id="view-home" class="view-section relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/90 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-bold">
           <i class="fa-solid fa-sparkles"></i>
-          <span>Screen-Smart Play for Ages 2–7 • Ad-Free</span>
+          <span>Ages 2–7 • 100% Free Printables • Zero Ads</span>
         </div>
-
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-          Where Curious Little Minds
-          <span class="block bg-gradient-to-r from-amber-300 via-sky-400 to-rose-400 bg-clip-text text-transparent">
-            Shine Like the Stars!
+          Joyful Play &amp; Free Printables for
+          <span class="block bg-gradient-to-r from-amber-300 via-sky-400 to-emerald-300 bg-clip-text text-transparent">
+            Little Wonder Explorers
           </span>
         </h1>
-
-        <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
-          A calm, ad-free learning world organized into four clear destinations—interactive phonics &amp; math games, creative art studio, printable PDF activity books, and trusted parent resources.
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Organized into four clear destinations so kids can trace, count, doodle, and read—while parents download full PDF storybooks and worksheets for free.
         </p>
-
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-          <button onclick="navigateTo('play')" class="btn-wonder px-7 py-4 rounded-2xl bg-amber-400 text-slate-950 font-bold text-base sm:text-lg flex items-center gap-2.5 animate-glow">
-            <i class="fa-solid fa-rocket"></i>
-            Start Playing
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <button onclick="navigateTo('play')" class="btn-wonder px-7 py-4 rounded-2xl bg-amber-400 text-slate-950 font-bold text-base sm:text-lg animate-glow">
+            <i class="fa-solid fa-rocket mr-2"></i>Start Play &amp; Learn
           </button>
-          <button onclick="navigateTo('store')" class="btn-wonder px-6 py-4 rounded-2xl bg-slate-800 border-2 border-sky-400/60 text-sky-300 font-bold text-base sm:text-lg flex items-center gap-2">
-            <i class="fa-solid fa-print"></i>
-            Browse Printables
+          <button onclick="navigateTo('store')" class="btn-wonder px-7 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-bold text-base sm:text-lg">
+            <i class="fa-solid fa-download mr-2"></i>Browse Free Printables
           </button>
         </div>
       </div>
 
-      <!-- Starry Night Wonder Castle SVG Illustration -->
-      <div class="lg:col-span-6">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 p-3 sm:p-5 animate-float">
-          <svg viewBox="0 0 640 420" class="w-full h-auto rounded-2xl" role="img" aria-label="Starry Night Wonder Castle Illustration">
+      <!-- Hero Castle SVG -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 p-4 animate-float">
+          <svg viewBox="0 0 560 360" class="w-full h-auto rounded-2xl" role="img" aria-label="Little Wonder World Castle">
             <defs>
-              <linearGradient id="nightSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient id="skyHero" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#090D1E" />
-                <stop offset="55%" stop-color="#1E1B4B" />
+                <stop offset="60%" stop-color="#1E1B4B" />
                 <stop offset="100%" stop-color="#0F172A" />
               </linearGradient>
-              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9" />
-                <stop offset="60%" stop-color="#FBBF24" stop-opacity="0.2" />
-                <stop offset="100%" stop-color="#FBBF24" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="castleWall" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6366F1" />
-                <stop offset="100%" stop-color="#3B82F6" />
-              </linearGradient>
-              <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#10B981" />
-                <stop offset="100%" stop-color="#065F46" />
-              </linearGradient>
             </defs>
-
-            <rect width="640" height="420" fill="url(#nightSkyGrad)" />
-            <circle cx="515" cy="85" r="78" fill="url(#moonGlow)" />
-            <circle cx="515" cy="85" r="32" fill="#FDE68A" />
-            <circle cx="527" cy="77" r="26" fill="#17163B" />
-
-            <!-- Twinkling Stars -->
-            <g fill="#FBBF24">
-              <polygon points="95,45 99,55 110,55 101,62 104,72 95,66 86,72 89,62 80,55 91,55" />
-              <polygon points="210,32 213,40 222,40 215,45 217,53 210,48 203,53 205,45 198,40 207,40" fill="#38BDF8" />
-              <polygon points="395,42 398,50 407,50 400,55 402,63 395,58 388,63 390,55 383,50 392,50" fill="#FB7185" />
-              <circle cx="150" cy="95" r="3" />
-              <circle cx="275" cy="72" r="2.5" fill="#FFF" />
-              <circle cx="445" cy="115" r="3" fill="#C084FC" />
-            </g>
-
-            <!-- Rainbow Arch -->
-            <path d="M 155 310 A 165 165 0 0 1 485 310" fill="none" stroke="#FB7185" stroke-width="10" opacity="0.55" />
-            <path d="M 167 310 A 153 153 0 0 1 473 310" fill="none" stroke="#FBBF24" stroke-width="10" opacity="0.55" />
-            <path d="M 179 310 A 141 141 0 0 1 461 310" fill="none" stroke="#34D399" stroke-width="10" opacity="0.55" />
-            <path d="M 191 310 A 129 129 0 0 1 449 310" fill="none" stroke="#38BDF8" stroke-width="10" opacity="0.55" />
-
-            <!-- Wonder Castle -->
-            <rect x="205" y="175" width="48" height="145" rx="6" fill="url(#castleWall)" />
-            <polygon points="200,175 229,122 258,175" fill="#FB7185" />
-            <circle cx="229" cy="205" r="9" fill="#FDE68A" />
-
-            <rect x="387" y="175" width="48" height="145" rx="6" fill="url(#castleWall)" />
-            <polygon points="382,175 411,122 440,175" fill="#C084FC" />
-            <circle cx="411" cy="205" r="9" fill="#FDE68A" />
-
-            <rect x="248" y="145" width="144" height="175" rx="8" fill="#4F46E5" />
-            <polygon points="242,145 320,82 398,145" fill="#FBBF24" />
-            <circle cx="320" cy="185" r="16" fill="#FDE68A" stroke="#1E1B4B" stroke-width="3" />
-            <path d="M 294 320 L 294 258 A 26 26 0 0 1 346 258 L 346 320 Z" fill="#1E1B4B" />
-            <path d="M 300 320 L 300 261 A 20 20 0 0 1 340 261 L 340 320 Z" fill="#F59E0B" />
-
-            <!-- Hills -->
-            <ellipse cx="180" cy="385" rx="260" ry="95" fill="#047857" />
-            <ellipse cx="480" cy="390" rx="270" ry="100" fill="url(#hillGrad)" />
-
-            <!-- Friendly Owl -->
-            <g transform="translate(302, 325)">
-              <ellipse cx="18" cy="20" rx="14" ry="16" fill="#C084FC" />
-              <circle cx="13" cy="15" r="5" fill="#FFF" />
-              <circle cx="23" cy="15" r="5" fill="#FFF" />
-              <circle cx="13" cy="15" r="2.2" fill="#0F172A" />
-              <circle cx="23" cy="15" r="2.2" fill="#0F172A" />
-              <polygon points="16,19 20,19 18,24" fill="#FBBF24" />
-            </g>
+            <rect width="560" height="360" fill="url(#skyHero)" />
+            <circle cx="455" cy="70" r="28" fill="#FDE68A" />
+            <circle cx="465" cy="64" r="22" fill="#17163B" />
+            <path d="M 120 270 A 160 160 0 0 1 440 270" fill="none" stroke="#FB7185" stroke-width="8" opacity="0.55" />
+            <path d="M 132 270 A 148 148 0 0 1 428 270" fill="none" stroke="#FBBF24" stroke-width="8" opacity="0.55" />
+            <path d="M 144 270 A 136 136 0 0 1 416 270" fill="none" stroke="#34D399" stroke-width="8" opacity="0.55" />
+            <path d="M 156 270 A 124 124 0 0 1 404 270" fill="none" stroke="#38BDF8" stroke-width="8" opacity="0.55" />
+            <rect x="190" y="160" width="42" height="120" rx="6" fill="#6366F1" />
+            <polygon points="185,160 211,115 237,160" fill="#FB7185" />
+            <rect x="328" y="160" width="42" height="120" rx="6" fill="#6366F1" />
+            <polygon points="323,160 349,115 375,160" fill="#C084FC" />
+            <rect x="226" y="135" width="108" height="145" rx="8" fill="#4F46E5" />
+            <polygon points="220,135 280,78 340,135" fill="#FBBF24" />
+            <path d="M 260 280 L 260 226 A 20 20 0 0 1 300 226 L 300 280 Z" fill="#F59E0B" />
+            <ellipse cx="160" cy="335" rx="220" ry="70" fill="#047857" />
+            <ellipse cx="410" cy="340" rx="230" ry="75" fill="#10B981" />
           </svg>
         </div>
       </div>
-    </section>
-
-    <!-- 2x2 Grid of the 4 Major Destinations -->
-    <section class="space-y-8">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="px-4 py-1 rounded-full bg-sky-400/15 border border-sky-400/40 text-sky-300 text-xs font-extrabold uppercase tracking-wider">
-          Choose Your Destination
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">
-          Four Magical Places to <span class="text-amber-400">Explore</span>
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Card 1: Play & Learn -->
-        <button onclick="navigateTo('play')" class="wonder-card p-7 text-left group border-amber-400/25 hover:border-amber-400/70">
-          <div class="flex items-start justify-between gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl text-amber-400 shrink-0 group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-gamepad"></i>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold">5 Games + Library</span>
-          </div>
-          <h3 class="font-fredoka text-2xl font-bold text-white mt-5">1. Play &amp; Learn</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-            Alphabet tracing, phonics audio, counting adventures, animal soundboard, Balloon Pop, Alphabet Train, and the filterable Learning Library.
-          </p>
-          <span class="inline-flex items-center gap-2 text-amber-300 font-fredoka font-bold text-sm mt-5 group-hover:translate-x-1 transition-transform">
-            Enter Playground <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </button>
-
-        <!-- Card 2: Create & Explore -->
-        <button onclick="navigateTo('create')" class="wonder-card p-7 text-left group border-emerald-400/25 hover:border-emerald-400/70">
-          <div class="flex items-start justify-between gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-3xl text-emerald-400 shrink-0 group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-palette"></i>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-extrabold">Art &amp; Stickers</span>
-          </div>
-          <h3 class="font-fredoka text-2xl font-bold text-white mt-5">2. Create &amp; Explore</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-            Express creativity on the Starry Night Doodle &amp; Coloring Pad with downloadable PNGs, and decorate your Interactive Wonder Sticker Board.
-          </p>
-          <span class="inline-flex items-center gap-2 text-emerald-300 font-fredoka font-bold text-sm mt-5 group-hover:translate-x-1 transition-transform">
-            Open Art Studio <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </button>
-
-        <!-- Card 3: Printables Store -->
-        <button onclick="navigateTo('store')" class="wonder-card p-7 text-left group border-rose-400/25 hover:border-rose-400/70">
-          <div class="flex items-start justify-between gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-rose-400/15 border border-rose-400/40 flex items-center justify-center text-3xl text-rose-400 shrink-0 group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-print"></i>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-rose-400/15 text-rose-300 text-xs font-extrabold">Free &amp; Paid PDFs</span>
-          </div>
-          <h3 class="font-fredoka text-2xl font-bold text-white mt-5">3. Printables Store</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-            Consolidated catalog of free samples, Starter Packs, and Premium Activity Bundles with page counts, skill tags, and flipbook previews.
-          </p>
-          <span class="inline-flex items-center gap-2 text-rose-300 font-fredoka font-bold text-sm mt-5 group-hover:translate-x-1 transition-transform">
-            Browse Catalog <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </button>
-
-        <!-- Card 4: Parent's Corner -->
-        <button onclick="navigateTo('parents')" class="wonder-card p-7 text-left group border-purple-400/25 hover:border-purple-400/70">
-          <div class="flex items-start justify-between gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-purple-400/15 border border-purple-400/40 flex items-center justify-center text-3xl text-purple-400 shrink-0 group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-heart"></i>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-purple-400/15 text-purple-300 text-xs font-extrabold">Guides &amp; Rewards</span>
-          </div>
-          <h3 class="font-fredoka text-2xl font-bold text-white mt-5">4. Parent's Corner</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-            Track real-time learning progress, print custom achievement certificates, read age-wise guidance (2–7), and explore our FAQ &amp; philosophy.
-          </p>
-          <span class="inline-flex items-center gap-2 text-purple-300 font-fredoka font-bold text-sm mt-5 group-hover:translate-x-1 transition-transform">
-            Visit Parent Hub <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: PLAY & LEARN (5 DEDUPLICATED GAMES + LEARNING LIBRARY)        -->
-  <!-- ===================================================================== -->
-  <section id="view-play" class="view-section hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
-        Play &amp; Learn Destination
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mt-3">
-        Interactive <span class="text-amber-400">Learning Playground</span>
-      </h1>
-      <p class="text-slate-400 mt-2 text-sm sm:text-base">
-        Every completed game awards <span class="text-amber-300 font-bold">+1 Wonder Star</span> synced directly to Parent's Corner!
-      </p>
     </div>
 
-    <!-- Single Deduplicated 5-Game Tab Bar -->
-    <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
+    <!-- 2x2 Main Destinations Grid -->
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div onclick="navigateTo('play')" class="wonder-card p-7 cursor-pointer border-amber-400/30 hover:border-amber-400 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-gamepad"></i></span>
+          <span class="text-xs font-extrabold uppercase text-amber-300">Destination 1</span>
+        </div>
+        <h2 class="font-fredoka text-2xl font-bold text-white">Play &amp; Learn</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">A–Z phonics tracing canvas, Counting Adventure, Animal Soundboard, Balloon Pop, and Alphabet Train—plus the filterable Learning Library.</p>
+      </div>
+
+      <div onclick="navigateTo('create')" class="wonder-card p-7 cursor-pointer border-emerald-400/30 hover:border-emerald-400 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-12 rounded-2xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-palette"></i></span>
+          <span class="text-xs font-extrabold uppercase text-emerald-300">Destination 2</span>
+        </div>
+        <h2 class="font-fredoka text-2xl font-bold text-white">Create &amp; Explore</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Starry Night Doodle Pad with Free Draw, Rocket, and Star coloring outlines, PNG saving, and an interactive Sticker Reward Board.</p>
+      </div>
+
+      <div onclick="navigateTo('store')" class="wonder-card p-7 cursor-pointer border-sky-400/30 hover:border-sky-400 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-12 rounded-2xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-file-pdf"></i></span>
+          <span class="text-xs font-extrabold uppercase text-emerald-300">Destination 3 • 100% Free</span>
+        </div>
+        <h2 class="font-fredoka text-2xl font-bold text-white">Printables Store</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Complete free PDF storybooks &amp; worksheets with document-page thumbnails, full multi-page previews, View All Pages mode, and native download/print.</p>
+      </div>
+
+      <div onclick="navigateTo('parents')" class="wonder-card p-7 cursor-pointer border-purple-400/30 hover:border-purple-400 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-12 rounded-2xl bg-purple-400/20 text-purple-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-shield-heart"></i></span>
+          <span class="text-xs font-extrabold uppercase text-purple-300">Destination 4</span>
+        </div>
+        <h2 class="font-fredoka text-2xl font-bold text-white">Parent's Corner</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Live 0-based progress tracker, dynamic printable Wonder Star Certificate, age-wise guidance (2–7), FAQ, and transparent privacy policies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PLAY & LEARN (5 GAMES + FILTERABLE LEARNING LIBRARY)          -->
+  <!-- ===================================================================== -->
+  <section id="view-play" class="view-section hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase">Destination 1 • Play &amp; Learn</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mt-3">Interactive <span class="text-amber-400">Learning Playground</span></h1>
+    </div>
+
+    <!-- Game Switcher Tabs -->
+    <div class="flex flex-wrap justify-center gap-2.5">
       <button id="tab-btn-tracing" onclick="switchPlaygroundTab('tracing')" class="btn-wonder px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2">
         <i class="fa-solid fa-pen-nib"></i>1. Alphabet &amp; Tracing
       </button>
@@ -511,7 +379,7 @@
         <i class="fa-solid fa-paw"></i>3. Animal Sounds
       </button>
       <button id="tab-btn-balloon" onclick="switchPlaygroundTab('balloon')" class="btn-wonder px-5 py-3 rounded-2xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm flex items-center gap-2">
-        <i class="fa-solid fa-circle-dot"></i>4. Balloon Pop
+        <i class="fa-solid fa-balloon"></i>4. Balloon Pop
       </button>
       <button id="tab-btn-train" onclick="switchPlaygroundTab('train')" class="btn-wonder px-5 py-3 rounded-2xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm flex items-center gap-2">
         <i class="fa-solid fa-train"></i>5. Alphabet Train
@@ -529,7 +397,6 @@
             </span>
           </div>
           <div id="alphabet-grid" class="grid grid-cols-6 sm:grid-cols-7 gap-2"></div>
-
           <div class="bg-slate-900/90 border-2 border-amber-400/40 rounded-2xl p-5 flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
               <div id="current-letter-emoji" class="w-16 h-16 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-4xl">🍎</div>
@@ -541,7 +408,7 @@
                 <p id="current-letter-word" class="text-lg font-bold text-white mt-0.5">A is for Apple</p>
               </div>
             </div>
-            <button onclick="speakCurrentLetter()" title="Hear Phonics" class="btn-wonder w-14 h-14 rounded-2xl bg-sky-400 text-slate-950 flex items-center justify-center text-xl shrink-0">
+            <button onclick="speakCurrentLetter()" class="btn-wonder w-14 h-14 rounded-2xl bg-sky-400 text-slate-950 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-volume-high"></i>
             </button>
           </div>
@@ -550,11 +417,10 @@
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-bold text-sky-300">Trace Inside the Dotted Letter!</h2>
-              <p class="text-xs text-slate-400">Use your finger or mouse to trace over the glowing guide.</p>
+              <h3 class="text-xl font-bold text-sky-300">Trace Inside the Dotted Letter</h3>
+              <p class="text-xs text-slate-400">Drag with mouse or finger over the glowing guide.</p>
             </div>
             <div class="flex items-center gap-2 bg-slate-900 px-3 py-2 rounded-2xl border border-slate-700">
-              <span class="text-xs font-bold text-slate-400 mr-1">Brush:</span>
               <button onclick="setTraceColor('#FBBF24', this)" class="trace-color-btn w-7 h-7 rounded-full bg-amber-400 ring-2 ring-white scale-110 transition"></button>
               <button onclick="setTraceColor('#38BDF8', this)" class="trace-color-btn w-7 h-7 rounded-full bg-sky-400 transition"></button>
               <button onclick="setTraceColor('#FB7185', this)" class="trace-color-btn w-7 h-7 rounded-full bg-rose-400 transition"></button>
@@ -563,12 +429,12 @@
             </div>
           </div>
 
-          <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700 bg-slate-950 shadow-inner">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700 bg-slate-950">
             <canvas id="tracing-canvas" class="draw-canvas w-full h-72 sm:h-80 block"></canvas>
             <div id="trace-celebration-banner" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 animate-pop">
               <div class="text-5xl mb-2">🌟🎉🌟</div>
-              <h3 class="font-fredoka text-2xl sm:text-3xl font-bold text-amber-400">Super Tracing!</h3>
-              <p class="text-slate-200 text-sm sm:text-base mt-1">You earned +1 Wonder Star!</p>
+              <h4 class="font-fredoka text-2xl sm:text-3xl font-bold text-amber-400">Super Tracing!</h4>
+              <p class="text-slate-200 text-sm mt-1">You earned +1 Wonder Star!</p>
               <button onclick="nextTracingLetter()" class="btn-wonder mt-4 px-6 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-sm">
                 Next Letter <i class="fa-solid fa-arrow-right ml-1"></i>
               </button>
@@ -577,10 +443,10 @@
 
           <div class="flex flex-wrap items-center justify-between gap-3">
             <button onclick="clearTracingCanvas()" class="btn-wonder px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-200 font-bold text-sm">
-              <i class="fa-solid fa-eraser mr-1.5 text-rose-400"></i>Clear &amp; Try Again
+              <i class="fa-solid fa-eraser mr-1.5 text-rose-400"></i>Clear Canvas
             </button>
             <button onclick="completeTracingLetter()" class="btn-wonder px-6 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-sm">
-              <i class="fa-solid fa-star mr-1.5"></i>I Finished Tracing! (+1 Star)
+              <i class="fa-solid fa-star mr-1.5"></i>Finished Tracing (+1 Star)
             </button>
           </div>
         </div>
@@ -591,8 +457,8 @@
     <div id="tab-panel-counting" class="hidden wonder-card p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
-          <h2 class="text-2xl font-bold text-amber-300">Space &amp; Critter Counting Adventure</h2>
-          <p class="text-sm text-slate-400">Tap each object to count out loud, then pick the matching number bubble!</p>
+          <h2 class="text-2xl font-bold text-amber-300">Counting Adventure</h2>
+          <p class="text-sm text-slate-400">Tap each object to count aloud, then pick the matching number.</p>
         </div>
         <div class="flex items-center gap-3">
           <div class="px-4 py-2 rounded-2xl bg-slate-900 border border-emerald-400/40 text-sm font-bold">
@@ -603,9 +469,7 @@
           </div>
         </div>
       </div>
-
-      <div id="counting-arena" class="my-6 min-h-[210px] rounded-3xl bg-slate-950/90 border-2 border-indigo-500/30 p-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6"></div>
-
+      <div id="counting-arena" class="my-6 min-h-[200px] rounded-3xl bg-slate-950/90 border-2 border-indigo-500/30 p-6 flex flex-wrap items-center justify-center gap-4"></div>
       <div class="text-center space-y-4">
         <p id="counting-question-text" class="font-fredoka text-xl sm:text-2xl font-bold text-white"></p>
         <div id="counting-options" class="flex flex-wrap items-center justify-center gap-4"></div>
@@ -613,15 +477,15 @@
       </div>
     </div>
 
-    <!-- TAB 3: ANIMAL SOUNDS & FACTS -->
+    <!-- TAB 3: ANIMAL SOUNDS -->
     <div id="tab-panel-animals" class="hidden wonder-card p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-2xl font-bold text-emerald-300">Nighttime &amp; Forest Animal Soundboard</h2>
-          <p class="text-sm text-slate-400">Tap any animal friend to hear its sound effect and a spoken fun fact!</p>
+          <h2 class="text-2xl font-bold text-emerald-300">Animal Sounds &amp; Fun Facts</h2>
+          <p class="text-sm text-slate-400">Tap any card to play its sound and hear a fun fact.</p>
         </div>
         <div id="animal-now-playing" class="px-4 py-2 rounded-2xl bg-slate-900 border border-purple-400/40 text-purple-300 text-sm font-bold">
-          <i class="fa-solid fa-music mr-1.5"></i> Tap an animal card!
+          <i class="fa-solid fa-music mr-1.5"></i>Tap an animal card!
         </div>
       </div>
       <div id="animal-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -629,193 +493,158 @@
 
     <!-- TAB 4: BALLOON POP -->
     <div id="tab-panel-balloon" class="hidden wonder-card p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
         <div>
           <h2 id="balloonPrompt" class="text-2xl font-bold text-rose-400">Pop the letter: A</h2>
-          <p class="text-sm text-slate-400">Tap the floating balloon matching the target letter!</p>
+          <p class="text-sm text-slate-400">Tap the floating balloon that matches the target letter.</p>
         </div>
         <div class="px-4 py-2 rounded-2xl bg-slate-900 border border-rose-400/40 text-sm font-bold">
           🎈 Popped: <span id="balloonScore" class="text-rose-400 font-fredoka text-lg">0</span>
         </div>
       </div>
-      <div id="balloonArena" class="relative my-6 h-80 rounded-3xl bg-slate-950/90 border-2 border-rose-500/30 overflow-hidden flex items-end justify-center"></div>
+      <div id="balloonArena" class="relative my-6 h-80 rounded-3xl bg-slate-950/90 border-2 border-rose-500/30 overflow-hidden"></div>
       <div class="text-center">
-        <button onclick="startBalloonGame()" class="btn-wonder px-6 py-3 rounded-xl bg-rose-500 text-white font-bold text-sm">
-          <i class="fa-solid fa-play mr-1.5"></i> Restart Balloon Game
-        </button>
+        <button onclick="startBalloonGame()" class="btn-wonder px-6 py-3 rounded-xl bg-rose-500 text-white font-bold text-sm">Restart Balloon Game</button>
       </div>
     </div>
 
     <!-- TAB 5: ALPHABET TRAIN -->
     <div id="tab-panel-train" class="hidden wonder-card p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
         <div>
-          <h2 class="text-2xl font-bold text-sky-300">Alphabet Train Adventure</h2>
-          <p class="text-sm text-slate-400">Tap the missing letter card to connect the train in ABC order!</p>
+          <h2 class="text-2xl font-bold text-sky-300">Alphabet Train</h2>
+          <p class="text-sm text-slate-400">Choose the missing letter to complete the train cars in order.</p>
         </div>
         <div class="px-4 py-2 rounded-2xl bg-slate-900 border border-sky-400/40 text-sm font-bold">
-          🚂 Cars Connected: <span id="trainScore" class="text-sky-400 font-fredoka text-lg">0</span>
+          🚂 Connected: <span id="trainScore" class="text-sky-400 font-fredoka text-lg">0</span>
         </div>
       </div>
-      <div class="my-8 py-6 px-4 rounded-3xl bg-slate-950/90 border-2 border-sky-500/30 flex flex-wrap items-center justify-center gap-3">
+      <div class="my-8 py-6 px-4 rounded-3xl bg-slate-950/90 border-2 border-sky-500/30 flex items-center justify-center">
         <div id="trainCarsContainer" class="flex flex-wrap items-center justify-center gap-3"></div>
       </div>
       <div class="text-center space-y-4">
-        <p class="font-fredoka text-lg font-bold text-slate-300">Choose the letter for the empty car:</p>
         <div id="trainChoicesContainer" class="flex flex-wrap items-center justify-center gap-4"></div>
         <p id="trainFeedback" class="h-7 font-fredoka text-lg font-semibold text-amber-300"></p>
       </div>
     </div>
 
-    <!-- FILTERABLE LEARNING LIBRARY -->
-    <div class="pt-6 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+    <!-- Filterable Learning Library -->
+    <div class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="px-4 py-1 rounded-full bg-purple-400/15 border border-purple-400/40 text-purple-300 text-xs font-extrabold uppercase tracking-wider">
-            Curated Mini-Lessons
-          </span>
-          <h2 class="text-3xl font-bold mt-2">
-            Interactive <span class="text-sky-400">Learning Library</span>
-          </h2>
+          <h2 class="text-2xl sm:text-3xl font-bold">Learning <span class="text-sky-400">Library</span></h2>
+          <p class="text-sm text-slate-400">Filter mini-lessons by age group or subject.</p>
         </div>
-
-        <div id="library-filters" class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2">
           <button onclick="filterLibrary('All', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-sky-400 text-slate-950">All</button>
           <button onclick="filterLibrary('Ages 2-3', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Ages 2–3</button>
           <button onclick="filterLibrary('Ages 4-5', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Ages 4–5</button>
           <button onclick="filterLibrary('Ages 6-7', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Ages 6–7</button>
-          <button onclick="filterLibrary('Math', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Math</button>
           <button onclick="filterLibrary('Phonics', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Phonics</button>
+          <button onclick="filterLibrary('Math', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Math</button>
           <button onclick="filterLibrary('Science', this)" class="lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Science</button>
         </div>
       </div>
-
       <div id="library-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: CREATE & EXPLORE (DOODLE PAD + STICKER BOARD)                 -->
+  <!-- VIEW 3: CREATE & EXPLORE (DOODLE PAD + STICKER BOARD)                -->
   <!-- ===================================================================== -->
   <section id="view-create" class="view-section hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <div class="text-center max-w-3xl mx-auto">
-      <span class="px-4 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-        Create &amp; Explore Studio
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mt-3">
-        Art, Coloring &amp; <span class="text-emerald-400">Sticker Studio</span>
-      </h1>
+      <span class="px-4 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold uppercase">Destination 2 • Create &amp; Explore</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mt-3">Starry Night <span class="text-emerald-400">Doodle &amp; Sticker Studio</span></h1>
     </div>
 
-    <!-- Starry Night Doodle & Coloring Pad -->
-    <div class="wonder-card p-6 sm:p-8 border-emerald-400/30">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-2xl font-bold">Starry Night <span class="text-emerald-400">Doodle &amp; Coloring Pad</span></h2>
-          <p class="text-sm text-slate-400">Choose a blank night sky or an outline template, then save your masterpiece!</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
+    <div class="wonder-card p-6 sm:p-8 border-emerald-400/30 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-bold text-emerald-300">Doodle &amp; Coloring Pad</h2>
+        <div class="flex flex-wrap gap-2">
           <button onclick="loadDoodleTemplate('free')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">🎨 Free Draw</button>
           <button onclick="loadDoodleTemplate('rocket')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">🚀 Rocket Outline</button>
-          <button onclick="loadDoodleTemplate('star')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">⭐ Magic Star Outline</button>
+          <button onclick="loadDoodleTemplate('star')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">⭐ Star Outline</button>
           <button onclick="downloadDoodle()" class="btn-wonder px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">
-            <i class="fa-solid fa-download mr-1"></i> Save Artwork PNG
+            <i class="fa-solid fa-download mr-1"></i>Save PNG
           </button>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-9">
-          <div class="rounded-3xl overflow-hidden border-2 border-slate-700 bg-slate-950">
-            <canvas id="doodle-canvas" class="draw-canvas w-full h-72 sm:h-80 block"></canvas>
-          </div>
+        <div class="lg:col-span-9 rounded-3xl overflow-hidden border-2 border-slate-700 bg-slate-950">
+          <canvas id="doodle-canvas" class="draw-canvas w-full h-72 sm:h-80 block"></canvas>
         </div>
-        <div class="lg:col-span-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-5">
-          <div>
-            <p class="text-xs font-extrabold uppercase text-slate-400 mb-2.5">Crayon Colors</p>
-            <div class="grid grid-cols-4 gap-2.5">
-              <button onclick="setDoodleColor('#FBBF24')" class="w-9 h-9 rounded-xl bg-amber-400 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#38BDF8')" class="w-9 h-9 rounded-xl bg-sky-400 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#FB7185')" class="w-9 h-9 rounded-xl bg-rose-400 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#34D399')" class="w-9 h-9 rounded-xl bg-emerald-400 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#C084FC')" class="w-9 h-9 rounded-xl bg-purple-400 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#F97316')" class="w-9 h-9 rounded-xl bg-orange-500 hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#FFFFFF')" class="w-9 h-9 rounded-xl bg-white hover:scale-110 transition"></button>
-              <button onclick="setDoodleColor('#090E1A')" title="Eraser" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-600 text-xs flex items-center justify-center hover:scale-110 transition">
-                <i class="fa-solid fa-eraser text-slate-300"></i>
-              </button>
-            </div>
+        <div class="lg:col-span-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setDoodleColor('#FBBF24')" class="w-9 h-9 rounded-xl bg-amber-400"></button>
+            <button onclick="setDoodleColor('#38BDF8')" class="w-9 h-9 rounded-xl bg-sky-400"></button>
+            <button onclick="setDoodleColor('#FB7185')" class="w-9 h-9 rounded-xl bg-rose-400"></button>
+            <button onclick="setDoodleColor('#34D399')" class="w-9 h-9 rounded-xl bg-emerald-400"></button>
+            <button onclick="setDoodleColor('#C084FC')" class="w-9 h-9 rounded-xl bg-purple-400"></button>
+            <button onclick="setDoodleColor('#F97316')" class="w-9 h-9 rounded-xl bg-orange-500"></button>
+            <button onclick="setDoodleColor('#FFFFFF')" class="w-9 h-9 rounded-xl bg-white"></button>
+            <button onclick="setDoodleColor('#090E1A')" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-600 text-xs flex items-center justify-center"><i class="fa-solid fa-eraser"></i></button>
           </div>
           <div>
-            <label for="brush-size-range" class="text-xs font-extrabold uppercase text-slate-400 block mb-2">
-              Brush Thickness: <span id="brush-size-val" class="text-amber-400">8px</span>
-            </label>
+            <label for="brush-size-range" class="text-xs font-extrabold uppercase text-slate-400 block mb-1">Brush: <span id="brush-size-val" class="text-amber-400">8px</span></label>
             <input id="brush-size-range" type="range" min="3" max="24" value="8" oninput="setDoodleSize(this.value)" class="w-full accent-amber-400" />
           </div>
-          <button onclick="clearDoodleCanvas()" class="w-full py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-bold text-xs hover:bg-rose-500 hover:text-white transition">
-            <i class="fa-solid fa-trash-can mr-1.5"></i> Clear Canvas
-          </button>
+          <button onclick="clearDoodleCanvas()" class="w-full py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-bold text-xs hover:bg-rose-500 hover:text-white transition">Clear Canvas</button>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Wonder Sticker Board -->
-    <div class="wonder-card p-6 sm:p-8 border-sky-400/35">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+    <!-- Sticker Board -->
+    <div class="wonder-card p-6 sm:p-8 border-sky-400/35 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-bold text-sky-300">Interactive <span class="text-amber-400">Wonder Sticker Board</span></h2>
-          <p class="text-sm text-slate-400">Tap any sticker to place it on your night sky. Tap placed stickers for confetti magic!</p>
+          <h2 class="text-2xl font-bold text-sky-300">Interactive Sticker Board</h2>
+          <p class="text-sm text-slate-400">Tap stickers to place them in the night sky; tap placed stickers for confetti.</p>
         </div>
-        <button onclick="clearStickerBoard()" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white">
-          Reset Board
-        </button>
+        <button onclick="clearStickerBoard()" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white">Reset Board</button>
       </div>
-
-      <div class="flex flex-wrap items-center gap-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 mb-5">
-        <span class="text-xs font-extrabold uppercase text-slate-400 mr-2">Sticker Pack:</span>
-        <button onclick="addStickerToBoard('🦄')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🦄</button>
-        <button onclick="addStickerToBoard('🚀')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🚀</button>
-        <button onclick="addStickerToBoard('🌈')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🌈</button>
-        <button onclick="addStickerToBoard('🦖')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🦖</button>
-        <button onclick="addStickerToBoard('🦉')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🦉</button>
-        <button onclick="addStickerToBoard('👑')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">👑</button>
-        <button onclick="addStickerToBoard('🪐')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🪐</button>
-        <button onclick="addStickerToBoard('🍦')" class="text-3xl hover:scale-125 transition p-1.5 bg-slate-800 rounded-xl">🍦</button>
+      <div class="flex flex-wrap gap-2.5 bg-slate-900 p-4 rounded-2xl border border-slate-800">
+        <button onclick="addStickerToBoard('🦄')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🦄</button>
+        <button onclick="addStickerToBoard('🚀')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🚀</button>
+        <button onclick="addStickerToBoard('🌈')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🌈</button>
+        <button onclick="addStickerToBoard('🦖')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🦖</button>
+        <button onclick="addStickerToBoard('🦉')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🦉</button>
+        <button onclick="addStickerToBoard('👑')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">👑</button>
+        <button onclick="addStickerToBoard('🪐')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🪐</button>
+        <button onclick="addStickerToBoard('🍦')" class="text-3xl p-1.5 bg-slate-800 rounded-xl hover:scale-125 transition">🍦</button>
       </div>
-
       <div id="sticker-board-canvas" class="relative h-64 sm:h-72 rounded-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 border-2 border-dashed border-sky-400/50 overflow-hidden flex items-center justify-center">
-        <p id="sticker-board-hint" class="text-slate-500 font-fredoka text-lg pointer-events-none">
-          Tap stickers above to decorate your night sky! ✨
-        </p>
+        <p id="sticker-board-hint" class="text-slate-500 font-fredoka text-lg pointer-events-none">Tap stickers above to decorate your night sky! ✨</p>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 4: PRINTABLES STORE (COMPLETE COMMERCIAL CATALOG)                -->
+  <!-- VIEW 4: PRINTABLES STORE (100% FREE DIGITAL LIBRARY)                  -->
   <!-- ===================================================================== -->
   <section id="view-store" class="view-section hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="px-4 py-1 rounded-full bg-rose-400/15 border border-rose-400/40 text-rose-300 text-xs font-extrabold uppercase tracking-wider">
-        Consolidated Printable Catalog
+      <span class="px-4 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+        100% Free Printable Library • Instant Device Download
       </span>
       <h1 class="text-3xl sm:text-4xl font-bold">
-        Printables <span class="text-rose-400">Store &amp; Free Samples</span>
+        Free <span class="text-emerald-400">Printables &amp; Storybooks</span>
       </h1>
-      <p class="text-slate-400 text-sm sm:text-base">
-        All free samples, Starter Packs, and Premium Bundles in one place. Use code <code class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">WONDER20</code> at checkout for 20% off paid packs!
+      <p class="text-slate-300 text-sm sm:text-base">
+        Every printable is <strong>$0.00 (Free)</strong>. Preview every page, switch to View All Pages, save to your device, or print directly.
       </p>
     </div>
 
-    <!-- Store Category Tabs -->
+    <!-- Category Filters -->
     <div class="flex flex-wrap justify-center gap-2.5">
-      <button onclick="filterStore('All', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-rose-400 text-slate-950 shadow">All Products (11)</button>
-      <button onclick="filterStore('Free', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Free (5)</button>
-      <button onclick="filterStore('Starter Pack', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Starter Packs (3)</button>
-      <button onclick="filterStore('Premium Bundle', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Premium Bundles (3)</button>
+      <button onclick="filterStore('All', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-emerald-400 text-slate-950 shadow">All Free Printables (11)</button>
+      <button onclick="filterStore('Storybooks', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Storybooks (2)</button>
+      <button onclick="filterStore('Alphabet & Phonics', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Alphabet &amp; Phonics (4)</button>
+      <button onclick="filterStore('Math & Counting', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Math &amp; Counting (2)</button>
+      <button onclick="filterStore('Habits & Coloring', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Habits &amp; Coloring (3)</button>
     </div>
 
-    <!-- Product Cards Grid -->
     <div id="store-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
   </section>
 
@@ -824,42 +653,30 @@
   <!-- ===================================================================== -->
   <section id="view-parents" class="view-section hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
     <div class="text-center max-w-3xl mx-auto">
-      <span class="px-4 py-1 rounded-full bg-purple-400/15 border border-purple-400/40 text-purple-300 text-xs font-extrabold uppercase tracking-wider">
-        Parent's Corner
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mt-3">
-        Progress, Certificates &amp; <span class="text-purple-400">Parent Resources</span>
-      </h1>
+      <span class="px-4 py-1 rounded-full bg-purple-400/15 border border-purple-400/40 text-purple-300 text-xs font-extrabold uppercase">Destination 4 • Parent's Corner</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mt-3">Progress, Certificates &amp; <span class="text-purple-400">Parent Resources</span></h1>
     </div>
 
-    <!-- 1. Synced Progress Dashboard (Starts at 0!) -->
+    <!-- Synced 0-Based Progress Dashboard -->
     <div class="wonder-card p-6 sm:p-8 border-purple-400/35">
       <h2 class="text-2xl font-bold mb-5">Little Explorer <span class="text-purple-400">Progress Dashboard</span></h2>
       <div class="grid sm:grid-cols-3 gap-5">
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-2xl">
-            <i class="fa-solid fa-font"></i>
-          </div>
+          <div class="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-font"></i></div>
           <div>
             <div class="text-xs font-bold uppercase text-slate-400">Letters Traced</div>
             <div id="parent-stat-letters" class="font-fredoka text-3xl font-bold text-white">0 / 26</div>
           </div>
         </div>
-
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-2xl">
-            <i class="fa-solid fa-calculator"></i>
-          </div>
+          <div class="w-14 h-14 rounded-2xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-calculator"></i></div>
           <div>
             <div class="text-xs font-bold uppercase text-slate-400">Counting Score</div>
             <div id="parent-stat-counting" class="font-fredoka text-3xl font-bold text-white">0 pts</div>
           </div>
         </div>
-
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center text-2xl">
-            <i class="fa-solid fa-star"></i>
-          </div>
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-star"></i></div>
           <div>
             <div class="text-xs font-bold uppercase text-slate-400">Wonder Stars Earned</div>
             <div id="parent-stat-stars" class="font-fredoka text-3xl font-bold text-emerald-400">0 ⭐</div>
@@ -868,18 +685,16 @@
       </div>
     </div>
 
-    <!-- 2. Dynamic Achievement Certificate Generator -->
+    <!-- Dynamic Certificate Generator -->
     <div class="wonder-card p-6 sm:p-8 border-amber-400/40">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
-          <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold uppercase">Keepsake Creator</span>
+          <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold uppercase">Dynamic Keepsake</span>
           <h2 class="text-2xl sm:text-3xl font-bold">Custom <span class="text-amber-400">Wonder Star Certificate</span></h2>
-          <p class="text-sm text-slate-400">Type your child's name and choose an achievement to dynamically update the certificate preview in real time.</p>
-
-          <div class="space-y-3 pt-2">
+          <div class="space-y-3 pt-1">
             <div>
               <label for="cert-child-name" class="block text-xs font-extrabold uppercase text-slate-300 mb-1">Child's Name</label>
-              <input id="cert-child-name" type="text" value="Aarav the Explorer" oninput="updateCertificate()" placeholder="Enter child's name..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
+              <input id="cert-child-name" type="text" value="Aarav the Explorer" oninput="updateCertificate()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
             </div>
             <div>
               <label for="cert-award-title" class="block text-xs font-extrabold uppercase text-slate-300 mb-1">Achievement Award</label>
@@ -891,23 +706,18 @@
               </select>
             </div>
             <button onclick="printCertificate()" class="btn-wonder w-full py-3.5 rounded-2xl bg-amber-400 text-slate-950 font-bold text-base mt-2">
-              <i class="fa-solid fa-print mr-2"></i> Print Official Certificate
+              <i class="fa-solid fa-print mr-2"></i>Print Official Certificate
             </button>
           </div>
         </div>
-
         <div class="lg:col-span-7">
           <div id="certificate-card" class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 border-8 border-double border-amber-400 shadow-2xl text-center">
             <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-indigo-600">★ Little Wonder World Academy ★</div>
             <h3 class="font-fredoka text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Certificate of Wonder</h3>
             <p class="text-sm text-slate-600 mt-3">This starry honor is proudly presented to</p>
-            <div id="cert-preview-name" class="font-fredoka text-3xl sm:text-4xl font-bold text-indigo-700 my-3 border-b-2 border-dashed border-amber-400 inline-block px-6 pb-1">
-              Aarav the Explorer
-            </div>
+            <div id="cert-preview-name" class="font-fredoka text-3xl sm:text-4xl font-bold text-indigo-700 my-3 border-b-2 border-dashed border-amber-400 inline-block px-6 pb-1">Aarav the Explorer</div>
             <p class="text-sm text-slate-600">for curiosity and joyful learning as a</p>
-            <div id="cert-preview-award" class="font-fredoka text-xl sm:text-2xl font-bold text-rose-600 mt-1">
-              Super Alphabet &amp; Phonics Explorer
-            </div>
+            <div id="cert-preview-award" class="font-fredoka text-xl sm:text-2xl font-bold text-rose-600 mt-1">Super Alphabet &amp; Phonics Explorer</div>
             <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-bold">
               <span>Date: <span id="cert-date"></span></span>
               <span class="text-2xl">🏅🌟🚀</span>
@@ -918,49 +728,37 @@
       </div>
     </div>
 
-    <!-- 3. Age-Wise Learning Guidance (Standardized 2–7) -->
-    <div class="space-y-5">
+    <!-- Age-Wise Learning Guidance (Ages 2–7) -->
+    <div class="space-y-4">
       <h2 class="text-2xl sm:text-3xl font-bold">Age-Wise <span class="text-sky-400">Learning Guidance (Ages 2–7)</span></h2>
       <div class="grid md:grid-cols-3 gap-6">
         <div class="wonder-card p-6 border-amber-400/30">
           <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold">Ages 2–3 • Toddlers</span>
           <h3 class="font-fredoka text-xl font-bold text-white mt-3">Sensory Play &amp; First Words</h3>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-            Focus on animal sounds, naming everyday colors, tapping to count 1–5, and chunky crayon free-drawing. Recommended printables: <em>Where Do Baby Animals Live?</em> and <em>Dotted Alphabet A–D</em>.
-          </p>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">Animal sounds, counting 1–5, chunky crayon drawing, and <em>Where Do Baby Animals Live?</em></p>
         </div>
         <div class="wonder-card p-6 border-sky-400/30">
           <span class="px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-xs font-extrabold">Ages 4–5 • Preschool</span>
           <h3 class="font-fredoka text-xl font-bold text-white mt-3">Phonics &amp; Pencil Control</h3>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-            Practice A–Z tracing with phonics sounds, Balloon Pop letter recognition, counting up to 10, and daily routines. Recommended packs: <em>Starry Alphabet Mega-Pack</em> &amp; <em>Cosmic Counting Kit</em>.
-          </p>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">A–Z phonics tracing, Balloon Pop, routines, and <em>My First Alphabet Adventure</em>.</p>
         </div>
         <div class="wonder-card p-6 border-emerald-400/30">
           <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-extrabold">Ages 6–7 • Early Readers</span>
           <h3 class="font-fredoka text-xl font-bold text-white mt-3">Logic, Reading &amp; Projects</h3>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-            Build sequencing skills with the Alphabet Train, explore science mini-lessons, and tackle multi-step crafts. Recommended bundles: <em>Seasonal Wonder Activity Book</em> &amp; <em>Quiet-Time Vault</em>.
-          </p>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">Alphabet Train sequencing, science mini-lessons, and <em>The Great Leap of Courage</em>.</p>
         </div>
       </div>
     </div>
 
-    <!-- 4. About & Learning Philosophy + Parent FAQ -->
+    <!-- Learning Philosophy & FAQ -->
     <div class="grid lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-5 wonder-card p-6 sm:p-8 space-y-4">
-        <h2 class="text-2xl font-bold text-amber-300">About &amp; Our Philosophy</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          <strong>Little Wonder World</strong> was created to help parents replace chaotic, ad-heavy screen time with calm, purposeful play and screen-free printable activities.
-        </p>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Our philosophy combines <strong>short digital bursts</strong> (phonics, audio feedback, interactive counting) with <strong>hands-on paper practice</strong> (tracing, cutting, coloring, and stickers) to nurture real fine-motor confidence.
-        </p>
+      <div class="lg:col-span-5 wonder-card p-6 sm:p-8 space-y-3">
+        <h2 class="text-2xl font-bold text-amber-300">Our Learning Philosophy</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">Short, calm digital bursts paired with hands-on, screen-free printable pages build lasting curiosity and fine-motor confidence.</p>
       </div>
-
-      <div class="lg:col-span-7 wonder-card p-6 sm:p-8 space-y-4">
+      <div class="lg:col-span-7 wonder-card p-6 sm:p-8 space-y-3">
         <h2 class="text-2xl font-bold text-sky-300">Parent FAQ</h2>
-        <div id="faq-container" class="space-y-3"></div>
+        <div id="faq-container" class="space-y-2.5"></div>
       </div>
     </div>
   </section>
@@ -969,7 +767,7 @@
   <div id="printable-area" class="hidden"></div>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER WITH PARENTAL CONSENT NEWSLETTER & POLICY MODALS               -->
+  <!-- FOOTER WITH PARENTAL-CONSENT NEWSLETTER & POLICY MODALS               -->
   <!-- ===================================================================== -->
   <footer class="relative z-10 mt-16 bg-slate-950 border-t border-slate-800/90 pt-12 pb-10 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
@@ -980,9 +778,7 @@
           </div>
           <span class="font-fredoka text-xl font-bold text-white">Little Wonder World</span>
         </div>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Joyful interactive learning and printable PDF adventures crafted for ages 2–7.
-        </p>
+        <p class="text-sm text-slate-400 leading-relaxed">Interactive learning and 100% free printable PDF adventures for ages 2–7.</p>
       </div>
 
       <div class="md:col-span-3 space-y-2 text-sm">
@@ -991,15 +787,12 @@
           <li><button onclick="openPolicyModal('about')" class="hover:text-white transition">About &amp; Contact</button></li>
           <li><button onclick="openPolicyModal('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
           <li><button onclick="openPolicyModal('terms')" class="hover:text-white transition">Terms &amp; Conditions</button></li>
-          <li><button onclick="openPolicyModal('refund')" class="hover:text-white transition">Refund &amp; Digital Download Policy</button></li>
+          <li><button onclick="openPolicyModal('refund')" class="hover:text-white transition">Refund &amp; Download Policy</button></li>
         </ul>
       </div>
 
       <div class="md:col-span-5 space-y-3">
         <h4 class="font-fredoka font-bold text-sky-300 uppercase tracking-wider text-xs">Free Weekly Printable Club</h4>
-        <p class="text-xs text-slate-400">
-          Parents &amp; guardians only: sign up to receive free screen-free worksheets each week. We never sell or share your email.
-        </p>
         <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
           <div class="flex gap-2">
             <input id="newsletter-email" type="email" required placeholder="parent@example.com" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
@@ -1007,53 +800,64 @@
           </div>
           <label class="flex items-start gap-2 text-xs text-slate-400 cursor-pointer">
             <input id="newsletter-consent" type="checkbox" required class="mt-0.5 accent-sky-400" />
-            <span>I confirm that I am a parent or legal guardian and consent to receive printable updates under the <button type="button" onclick="openPolicyModal('privacy')" class="text-sky-300 underline">Privacy Policy</button>.</span>
+            <span>I confirm I am a parent/guardian consenting to receive free printable emails under the Privacy Policy.</span>
           </label>
         </form>
       </div>
     </div>
 
     <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <p>© 2026 Little Wonder World. Contact: hello@littlewonderworld.example</p>
+      <p>© 2026 Little Wonder World. Crafted for ages 2–7.</p>
       <div class="flex items-center gap-3">
-        <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i>Privacy-First Design</span>
-        <span>•</span>
-        <span>Zero External Ads</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-emerald-500/40 text-emerald-300 font-semibold">Privacy-First Design (No Third-Party Ads)</span>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODALS: FLIPBOOK PREVIEW, VIDEO, CHECKOUT CONFIRMATION & POLICIES     -->
-  <!-- ===================================================================== -->
-
-  <!-- Flipbook Preview Modal -->
-  <div id="flipbook-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="wonder-card max-w-2xl w-full p-6 sm:p-8 border-2 border-amber-400/50 animate-pop relative">
-      <button onclick="closeFlipbookModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-800 hover:bg-rose-500 text-white flex items-center justify-center transition">
+  <!-- Full Document Preview Modal -->
+  <div id="flipbook-modal" class="hidden fixed inset-0 z-50 bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="wonder-card max-w-4xl w-full p-5 sm:p-7 border-2 border-emerald-400/50 animate-pop relative flex flex-col max-h-[92vh]">
+      <button onclick="closeFlipbookModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 hover:bg-rose-500 text-white flex items-center justify-center transition z-10">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <div class="flex items-center gap-3 mb-3">
-        <span id="modal-badge" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase">Sample Preview</span>
-        <span id="modal-page-indicator" class="text-xs font-bold text-slate-400">Page 1 of 5</span>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-2 pr-12">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="modal-badge" class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-extrabold uppercase">Free Full Document</span>
+          <span id="modal-page-indicator" class="text-xs font-bold text-slate-300">Page 1 of 1</span>
+        </div>
+        <button id="modal-view-all-btn" onclick="toggleViewAllPages()" class="hidden px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-sky-300 text-xs font-bold border border-sky-400/40 transition">
+          <i class="fa-solid fa-table-cells mr-1.5"></i>View All Pages
+        </button>
       </div>
-      <h3 id="modal-title" class="font-fredoka text-2xl font-bold text-white mb-4"></h3>
-      <div id="modal-page-content" class="bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 rounded-3xl p-6 sm:p-8 min-h-[240px] border-4 border-amber-300 shadow-inner flex flex-col justify-between"></div>
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <button onclick="changeFlipbookPage(-1)" class="btn-wonder px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-sm">
-            <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+      <h3 id="modal-title" class="font-fredoka text-xl sm:text-2xl font-bold text-white mb-3 pr-10"></h3>
+
+      <div id="modal-single-view" class="flex-1 overflow-y-auto flex flex-col gap-3">
+        <div id="modal-page-content" class="bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 rounded-2xl p-6 sm:p-8 min-h-[260px] border-4 border-amber-300 shadow-inner flex flex-col justify-between"></div>
+        <div id="modal-page-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="modal-all-pages-view" class="hidden flex-1 overflow-y-auto space-y-4 pr-1"></div>
+
+      <div class="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div id="modal-nav-buttons" class="flex items-center gap-2">
+          <button onclick="changeFlipbookPage(-1)" class="btn-wonder px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm">
+            <i class="fa-solid fa-chevron-left mr-1"></i>Prev
           </button>
-          <button onclick="changeFlipbookPage(1)" class="btn-wonder px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-sm">
-            Next <i class="fa-solid fa-chevron-right ml-1"></i>
+          <button onclick="changeFlipbookPage(1)" class="btn-wonder px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm">
+            Next<i class="fa-solid fa-chevron-right ml-1"></i>
           </button>
         </div>
-        <button id="modal-action-btn" class="btn-wonder px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm"></button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="modal-print-btn" class="hidden btn-wonder px-4 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm">
+            <i class="fa-solid fa-print mr-1.5"></i>Print / Save as PDF
+          </button>
+          <button id="modal-action-btn" class="hidden btn-wonder px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm"></button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Video Modal (For Watch & Learn Printable Pairing) -->
+  <!-- Video Modal -->
   <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="wonder-card max-w-3xl w-full p-5 sm:p-6 border-2 border-sky-400/50 relative animate-pop">
       <button onclick="closeVideoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-rose-500 text-white flex items-center justify-center">
@@ -1066,24 +870,7 @@
     </div>
   </div>
 
-  <!-- End-to-End Checkout Confirmation Modal -->
-  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="wonder-card max-w-lg w-full p-6 sm:p-8 border-2 border-emerald-400/50 animate-pop relative text-center space-y-4">
-      <div class="w-16 h-16 rounded-full bg-emerald-400/20 text-emerald-400 text-3xl flex items-center justify-center mx-auto">
-        <i class="fa-solid fa-circle-check"></i>
-      </div>
-      <h3 class="font-fredoka text-2xl sm:text-3xl font-bold text-white">Order Confirmed!</h3>
-      <p class="text-sm text-slate-300">
-        Thank you! Your simulated instant digital download is ready below (and you earned <span class="text-amber-300 font-bold">+5 Wonder Stars</span>).
-      </p>
-      <div id="checkout-download-list" class="text-left space-y-2 max-h-48 overflow-y-auto bg-slate-950/80 p-4 rounded-2xl border border-slate-800"></div>
-      <button onclick="closeCheckoutModal()" class="btn-wonder w-full py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold text-sm">
-        Done &amp; Continue Exploring
-      </button>
-    </div>
-  </div>
-
-  <!-- Trust / Policy Modal -->
+  <!-- Policy Modal -->
   <div id="policy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="wonder-card max-w-2xl w-full p-6 sm:p-8 border-2 border-purple-400/40 animate-pop relative max-h-[85vh] overflow-y-auto">
       <button onclick="closePolicyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-rose-500 text-white flex items-center justify-center">
@@ -1094,55 +881,8 @@
     </div>
   </div>
 
-  <!-- Slide-Out Shopping Cart Drawer -->
-  <div id="cart-overlay" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-6 border-b border-slate-800 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <i class="fa-solid fa-basket-shopping text-sky-400 text-xl"></i>
-        <h3 class="font-fredoka text-xl font-bold">Your Wonder Cart</h3>
-      </div>
-      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500 text-slate-300 hover:text-white flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-    <div class="p-6 border-t border-slate-800 bg-slate-950/80 space-y-4">
-      <div class="flex gap-2">
-        <input id="promo-code-input" type="text" placeholder="Promo code (try WONDER20)" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white uppercase focus:outline-none focus:border-amber-400" />
-        <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-amber-300 font-bold text-xs transition">Apply</button>
-      </div>
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-slate-400">
-          <span>Subtotal</span>
-          <span id="cart-subtotal">$0.00</span>
-        </div>
-        <div id="cart-discount-row" class="hidden flex justify-between text-emerald-400 font-bold">
-          <span>Promo Discount (20%)</span>
-          <span id="cart-discount">-$0.00</span>
-        </div>
-        <div class="flex justify-between text-lg font-fredoka font-bold text-white pt-2 border-t border-slate-800">
-          <span>Total</span>
-          <span id="cart-total" class="text-amber-400">$0.00</span>
-        </div>
-      </div>
-      <button onclick="checkoutCart()" class="btn-wonder w-full py-3.5 rounded-2xl bg-emerald-400 text-slate-950 font-bold text-base">
-        <i class="fa-solid fa-lock mr-2"></i> Proceed to Checkout
-      </button>
-    </div>
-  </aside>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
-  <!-- ===================================================================== -->
   <script>
-    /* -----------------------------------------------------------------------
-       1. STATE (Stars & Progress STRICTLY start at 0!)
-    ----------------------------------------------------------------------- */
     const state = {
-      currentView: 'home',
       stars: 0,
       tracedLetters: new Set(),
       currentLetterIndex: 0,
@@ -1152,8 +892,6 @@
       countingTarget: 5,
       doodleColor: '#FBBF24',
       doodleSize: 8,
-      cart: [],
-      promoApplied: false,
       flipbookPageIdx: 0,
       storeFilter: 'All'
     };
@@ -1191,228 +929,143 @@
       { name: 'Barn Owl', emoji: '🦉', soundText: 'Hoo-hoo!', freq: [520, 440], fact: 'Owls can turn their heads almost all the way around to see in the dark!', color: 'border-purple-400/40' },
       { name: 'Friendly Lion', emoji: '🦁', soundText: 'Roaaar!', freq: [160, 110], fact: 'A lion’s roar can be heard up to five miles away!', color: 'border-amber-400/40' },
       { name: 'Tree Frog', emoji: '🐸', soundText: 'Ribbit!', freq: [340, 580], fact: 'Frogs drink water right through their skin!', color: 'border-emerald-400/40' },
-      { name: 'Blue Whale', emoji: '🐳', soundText: 'Woooo-eeee!', freq: [260, 390], fact: 'Blue whales are the largest animals on Earth and sing across the ocean!', color: 'border-sky-400/40' },
-      { name: 'Honey Bee', emoji: '🐝', soundText: 'Bzzzz-bzzzz!', freq: [220, 240], fact: 'Bees dance in a figure-eight to share where the best flowers grow!', color: 'border-yellow-400/40' },
+      { name: 'Blue Whale', emoji: '🐳', soundText: 'Woooo-eeee!', freq: [260, 390], fact: 'Blue whales are the largest animals on Earth!', color: 'border-sky-400/40' },
+      { name: 'Honey Bee', emoji: '🐝', soundText: 'Bzzzz!', freq: [220, 240], fact: 'Bees dance in a figure-eight to share where flowers grow!', color: 'border-yellow-400/40' },
       { name: 'Sleepy Cat', emoji: '🐱', soundText: 'Mee-ow!', freq: [480, 620], fact: 'Cat whiskers help them feel their way safely in the dark!', color: 'border-rose-400/40' }
     ];
 
     const LIBRARY_ACTIVITIES = [
-      {
-        title: 'Starry Letter Shapes', age: 'Ages 2-3', subject: 'Phonics', emoji: '🔤',
-        desc: 'Match big uppercase letters with their playful lowercase twins.',
-        pages: [
-          { heading: 'Activity 1: Big & Little Match', body: 'Match Big A to little a (🍎), Big B to little b (🐻), and Big C to little c (🐱).' },
-          { heading: 'Activity 2: Sound Safari', body: 'Find 3 things in your room that start with the /b/ sound!' }
-        ]
-      },
-      {
-        title: 'Moonbeam Counting 1–5', age: 'Ages 2-3', subject: 'Math', emoji: '🌙',
-        desc: 'Count glowing moons and stars together with finger-tap fun.',
-        pages: [
-          { heading: 'Count the Rockets', body: '🚀 🚀 🚀 — Count out loud: 1, 2, 3 rockets blasting off!' },
-          { heading: 'Starry Five-Frame', body: 'Tap 5 stars to light up the night sky!' }
-        ]
-      },
-      {
-        title: 'Phonics Rhyme Time', age: 'Ages 4-5', subject: 'Phonics', emoji: '🎵',
-        desc: 'Spot rhyming word pairs like Cat–Hat and Star–Car.',
-        pages: [
-          { heading: 'Rhyme Match', body: 'Which word rhymes with CAT? 🎩 Hat or 🐟 Fish? Circle Hat!' },
-          { heading: 'Silly Poem', body: 'The happy frog sat on a ____ (log)!' }
-        ]
-      },
-      {
-        title: 'Shape Castle Builder', age: 'Ages 4-5', subject: 'Math', emoji: '🏰',
-        desc: 'Find circles, triangles, and squares hidden inside Wonder Castle.',
-        pages: [
-          { heading: 'Triangle Roofs', body: 'Count the triangle roofs atop Wonder Castle towers!' },
-          { heading: 'Square Windows', body: 'Draw 4 square windows and 1 round moon window.' }
-        ]
-      },
-      {
-        title: 'Solar System Explorers', age: 'Ages 6-7', subject: 'Science', emoji: '🪐',
-        desc: 'Discover why the moon glows and explore the ringed planet Saturn.',
-        pages: [
-          { heading: 'Meet Saturn', body: 'Saturn’s sparkling rings are made of ice and space rocks!' },
-          { heading: 'Day & Night', body: 'Earth spins every 24 hours, giving us sunny days and starry nights!' }
-        ]
-      },
-      {
-        title: 'Garden Bug Detectives', age: 'Ages 6-7', subject: 'Science', emoji: '🐞',
-        desc: 'Learn how caterpillars transform into butterflies & count spots.',
-        pages: [
-          { heading: 'Life Cycle', body: 'Egg → Caterpillar → Chrysalis → Butterfly!' },
-          { heading: 'Ladybug Math', body: '4 spots on the left + 4 spots on the right = 8 spots!' }
-        ]
-      }
+      { title: 'Starry Letter Shapes', age: 'Ages 2-3', subject: 'Phonics', emoji: '🔤', desc: 'Match big uppercase letters with their lowercase twins.', pages: [{ heading: 'Big & Little Match', body: 'Match A to a, B to b, and C to c.' }] },
+      { title: 'Moonbeam Counting 1–5', age: 'Ages 2-3', subject: 'Math', emoji: '🌙', desc: 'Count glowing moons and stars together.', pages: [{ heading: 'Count 1–5', body: 'Tap each star and count out loud.' }] },
+      { title: 'Phonics Rhyme Time', age: 'Ages 4-5', subject: 'Phonics', emoji: '🎵', desc: 'Spot rhyming pairs like Cat–Hat and Star–Car.', pages: [{ heading: 'Rhyme Match', body: 'Cat rhymes with Hat!' }] },
+      { title: 'Shape Castle Builder', age: 'Ages 4-5', subject: 'Math', emoji: '🏰', desc: 'Identify circles, triangles, and squares.', pages: [{ heading: 'Castle Shapes', body: 'Count the triangle roofs and round windows.' }] },
+      { title: 'Solar System Explorers', age: 'Ages 6-7', subject: 'Science', emoji: '🪐', desc: 'Explore Saturn’s rings and day/night cycles.', pages: [{ heading: 'Planet Saturn', body: 'Saturn has sparkling ice-and-rock rings.' }] },
+      { title: 'Garden Bug Detectives', age: 'Ages 6-7', subject: 'Science', emoji: '🐞', desc: 'Butterfly life cycle and ladybug math.', pages: [{ heading: 'Life Cycle', body: 'Egg → Caterpillar → Chrysalis → Butterfly.' }] }
     ];
 
     const STORE_PRODUCTS = [
-      // FREE (5)
       {
-        id: 'free-tia-bobo', category: 'Free', title: "Tia & Bobo's Great Nature Adventure",
-        age: 'Ages 3–6', pages: '14 Printable Pages', price: 0, emoji: '🌳🐘',
-        skills: ['Nature Awareness', 'Early Reading', 'Counting', 'Eco-Habits'],
-        coverGrad: 'from-emerald-600/40 to-green-800/30',
-        desc: 'Join Tia and Bobo as Nature Detectives! Explore the Banyan tree, weaver birds, pond fish, how Neem seeds grow, weather & seasons, a Nature Detective quiz, the magic word S-O-I-L, and a Green Planet Promise.',
+        id: 'tia-bobo-nature', category: 'Storybooks', title: "Tia & Bobo's Great Nature Adventure",
+        age: 'Ages 3–6', pages: '14 Printable Pages', emoji: '🌳🐘',
+        skills: ['Nature', 'Reading', 'Eco-Habits'],
+        thumbBg: 'from-emerald-100 via-lime-50 to-amber-50', thumbAccent: 'border-emerald-500 text-emerald-900',
+        thumbSubtitle: 'Nature Detective Storybook',
         samplePages: [
-          { heading: 'Cover: Nature Detective Adventure!', body: "Tia & Bobo's Great Nature Adventure! Are you ready to be a Nature Detective?" },
-          { heading: 'The Forest & Banyan Tree', body: 'Tia and Bobo walk into the green forest. Look at the big Banyan tree! The roots hang down like swings. Can you see the squirrel?' },
-          { heading: 'Growing Plants', body: 'Tia plants a tiny Neem seed in the soft soil. It needs water and warm sunshine to grow big and strong.' },
-          { heading: 'Nature Detective Quiz', body: '1. What color was the tiny seed?  2. Who was swinging on the Banyan roots?  3. What do plants need to grow?' },
-          { heading: 'Our Green Planet Promise', body: '"I promise to love the trees, care for the animals, and keep our planet clean and green!"' }
+          { heading: 'Page 1 — Cover', body: "Tia & Bobo's Great Nature Adventure! Are you ready to be a Nature Detective?" },
+          { heading: 'Page 2 — The Banyan Tree', body: 'Tia and Bobo walk into the green forest. Roots hang down like swings.' },
+          { heading: 'Page 3 — Weaver Bird & Pond', body: 'A weaver bird builds a cozy nest, and silver fish swim in the cool pond.' },
+          { heading: 'Page 4 — Growing Seeds & Quiz', body: '1. Seed color? 2. Who swung on the roots? 3. What do plants need to grow?' }
         ]
       },
       {
-        id: 'free-animals', category: 'Free', title: 'Where Do Baby Animals Live?',
-        age: 'Ages 2–5', pages: '4 Printable Pages', price: 0, emoji: '🐾',
-        skills: ['Matching', 'Vocabulary'], coverGrad: 'from-sky-500/30 to-indigo-600/20',
-        videoUrl: 'https://www.youtube.com/embed/sC6si2VKAg8?rel=0',
+        id: 'hanuman-courage', category: 'Storybooks', title: 'The Great Leap of Courage (Hanuman Ji)',
+        age: 'Ages 4–7', pages: '12 Printable Pages', emoji: '🏔️✨',
+        skills: ['Courage', 'Phonics', 'Sequencing'],
+        thumbBg: 'from-amber-100 via-orange-50 to-indigo-50', thumbAccent: 'border-amber-500 text-indigo-950',
+        thumbSubtitle: 'Banyan Tree Adventure',
         samplePages: [
-          { heading: 'Baby Animal Homes', body: 'Draw a line connecting the baby bird to its nest, the bear cub to its cave, and the joey to its pouch!' },
-          { heading: 'Color & Name', body: 'Say each animal name out loud in English or Hindi while coloring.' }
+          { heading: 'Page 1 — Cover', body: 'The Great Leap of Courage — A Banyan Tree Adventure with Hanuman Ji.' },
+          { heading: 'Page 2 — Magic Stones', body: 'Find words ending in -est and -ight: Brave, Biggest, Might, Flight.' },
+          { heading: "Page 3 — Maya's Map of Virtues", body: 'Mount Mainak → Focus • Surasa → Wisdom • Lankini → Courage.' }
         ]
       },
       {
-        id: 'free-habits', category: 'Free', title: 'My Healthy Habits Star Chart',
-        age: 'Ages 2–7', pages: '2 Printable Pages', price: 0, emoji: '🌟',
-        skills: ['Daily Routines', 'Responsibility'], coverGrad: 'from-emerald-500/30 to-teal-600/20',
-        videoUrl: 'https://www.youtube.com/embed/eG8TW7L3lFM?rel=0',
+        id: 'my-first-abc', category: 'Alphabet & Phonics', title: 'My First Alphabet Adventure (Preschool Pack)',
+        age: 'Ages 3–5', pages: '27 Printable Pages', emoji: '🔤🍎',
+        skills: ['A–Z Tracing', 'Phonics', 'Drawing'],
+        thumbBg: 'from-rose-50 via-amber-50 to-sky-50', thumbAccent: 'border-rose-400 text-slate-900',
+        thumbSubtitle: 'Look • Say • Trace • Find',
         samplePages: [
-          { heading: '7-Day Star Tracker', body: 'Place a star each day for brushing teeth, washing hands, eating fruit, and tidying toys!' },
-          { heading: 'Weekend Reward Box', body: 'Earn 20 stars to unlock a family story night or park trip.' }
+          { heading: 'Page 1 — Cover', body: 'My First Alphabet Adventure! A colourful A–Z workbook for ages 3–5.' },
+          { heading: 'Page 2 — Letter A', body: 'A is for Apple, Ant, Alligator. Trace A a and circle A in [A B a M A S].' },
+          { heading: 'Page 3 — Letters B–Z', body: 'Full uppercase/lowercase tracing cards, picture words, and drawing boxes.' }
         ]
       },
       {
-        id: 'free-bilingual', category: 'Free', title: 'English & Hindi Tracing Cards',
-        age: 'Ages 3–6', pages: '6 Printable Pages', price: 0, emoji: '🔤',
-        skills: ['Bilingual Literacy', 'Fine Motor'], coverGrad: 'from-purple-500/30 to-fuchsia-600/20',
+        id: 'english-hindi-cards', category: 'Alphabet & Phonics', title: 'English & Hindi Tracing Cards',
+        age: 'Ages 3–6', pages: '6 Printable Pages', emoji: '✍️',
+        skills: ['Bilingual', 'Tracing'],
+        thumbBg: 'from-purple-50 via-fuchsia-50 to-white', thumbAccent: 'border-purple-400 text-purple-950',
+        thumbSubtitle: 'A–D & अ–ई Cards',
         videoUrl: 'https://www.youtube.com/embed/EtSJTm5pDfM?rel=0',
         samplePages: [
-          { heading: 'Hollow Letter Cards', body: 'Trace A–D and अ–ई inside wide double-lined paths designed for little hands.' },
-          { heading: 'Count 1–5 Stars', body: 'Practice saying numbers in both English and Hindi.' }
+          { heading: 'English A–D', body: 'Trace hollow letters A, B, C, and D.' },
+          { heading: 'Hindi अ–ई', body: 'Trace foundational Hindi vowels with picture prompts.' }
         ]
       },
       {
-        id: 'free-abc-ad', category: 'Free', title: 'Dotted Alphabet Tracing A–D',
-        age: 'Ages 2–4', pages: '4 Printable Pages', price: 0, emoji: '✏️',
-        skills: ['Pencil Control', 'Phonics'], coverGrad: 'from-amber-500/30 to-orange-600/20',
-        samplePages: [
-          { heading: 'Dotted Guide A–D', body: 'Trace uppercase and lowercase A, B, C, and D with starting dots for correct stroke order.' },
-          { heading: 'Apple & Bear Maze', body: 'Follow the gentle curve to help Bear reach the Apples!' }
-        ]
-      },
-      // STARTER PACKS (3)
-      {
-        id: 'starter-my-first-abc', category: 'Starter Pack', title: 'My First Alphabet Adventure (Preschool Pack)',
-        age: 'Ages 3–5', pages: '27 Printable Pages', price: 7.99, emoji: '🔤🍎',
-        skills: ['Alphabet A–Z', 'Phonics Sounds', 'Letter Tracing', 'Vocabulary'],
-        coverGrad: 'from-amber-400/40 to-rose-500/30',
-        desc: 'A colourful A–Z learning workbook: Look, Say, Trace, Find & Colour! Every letter from A (Apple, Ant, Alligator) to Z (Zebra, Zoo, Zipper) includes big & little letter tracing, 3 picture words, letter-circling play, and a drawing box.',
-        samplePages: [
-          { heading: 'Cover: A–Z Learning Workbook', body: 'My First Alphabet Adventure! A colourful A–Z learning workbook — Look • Say • Trace • Find • Colour. For little learners Ages 3–5.' },
-          { heading: 'Letter A — Apple', body: "A is for Apple! Trace A a. Look, Say & Remember: Apple, Ant, Alligator. Let's Play: Circle A in A B a M A S & draw your own picture." },
-          { heading: 'Letter B — Butterfly', body: 'B is for Butterfly! Trace B b. Look, Say & Remember: Butterfly, Ball, Banana. Circle B in B B b M B S.' },
-          { heading: 'Letter M — Monkey', body: 'M is for Monkey! Trace M m. Look, Say & Remember: Monkey, Moon, Mango.' },
-          { heading: 'Letter Z — Zebra', body: 'Z is for Zebra! Trace Z z. Look, Say & Remember: Zebra, Zoo, Zipper.' }
-        ]
+        id: 'dotted-abc-ad', category: 'Alphabet & Phonics', title: 'Dotted Alphabet A–D',
+        age: 'Ages 2–4', pages: '4 Printable Pages', emoji: '✏️',
+        skills: ['Pencil Control', 'Phonics'],
+        thumbBg: 'from-orange-50 via-amber-50 to-white', thumbAccent: 'border-orange-400 text-slate-900',
+        thumbSubtitle: 'First Strokes A–D',
+        samplePages: [{ heading: 'Dotted A–D', body: 'Guided dotted strokes for uppercase and lowercase A–D.' }]
       },
       {
-        id: 'starter-abc', category: 'Starter Pack', title: 'Starry Alphabet & Tracing Mega-Pack',
-        age: 'Ages 3–6', pages: '32 Printable PDF Pages', price: 9.99, emoji: '🚀',
-        skills: ['Phonics', 'Letter Formation'], coverGrad: 'from-amber-400/35 to-rose-500/20',
-        samplePages: [
-          { heading: 'Full A–Z Tracing', body: 'Dedicated stroke-order tracing pages for all 26 uppercase and lowercase letters.' },
-          { heading: 'Sound Sorting Game', body: 'Cut-and-paste beginning sound picture tiles.' }
-        ]
+        id: 'abc-megapack', category: 'Alphabet & Phonics', title: 'Starry Alphabet Mega-Pack',
+        age: 'Ages 3–6', pages: '32 Printable Pages', emoji: '🚀',
+        skills: ['Phonics', 'Mazes'],
+        thumbBg: 'from-amber-50 via-yellow-50 to-orange-50', thumbAccent: 'border-amber-400 text-amber-950',
+        thumbSubtitle: 'A–Z Activity Pack',
+        samplePages: [{ heading: 'A–Z Mega-Pack', body: 'Tracing, sound sorting, and letter scavenger hunts.' }]
       },
       {
-        id: 'starter-math', category: 'Starter Pack', title: 'Cosmic Counting & Number Sense Kit',
-        age: 'Ages 3–6', pages: '28 Printable PDF Pages', price: 8.99, emoji: '🪐',
-        skills: ['Numbers 1–20', 'Early Math'], coverGrad: 'from-sky-400/35 to-indigo-500/20',
-        samplePages: [
-          { heading: 'Constellation Dot-to-Dot', body: 'Connect stars 1 to 20 to reveal friendly space rockets and planets!' },
-          { heading: 'Alien Ten-Frames', body: 'Visual counting practice that builds strong number sense.' }
-        ]
-      },
-      // PREMIUM BUNDLES (3)
-      {
-        id: 'premium-hanuman-courage', category: 'Premium Bundle', title: 'The Great Leap of Courage (Hanuman Ji)',
-        age: 'Ages 4–7', pages: '12 Printable Pages', price: 9.99, emoji: '🏔️✨',
-        skills: ['Courage & Focus', 'Phonics (-est / -ight)', 'Emotional Compass', 'Story Sequencing'],
-        coverGrad: 'from-amber-500/40 to-indigo-700/40',
-        desc: "Aarav, Maya, and Chiku the squirrel discover a golden leaf telling the story of Hanuman Ji's bravest leap across the ocean! Includes phonics magic stones (-est & -ight), Maya's Map of Virtues, and a 1–4 story sequencing activity.",
-        samplePages: [
-          { heading: 'Cover: A Banyan Tree Adventure', body: 'The Great Leap of Courage — A Banyan Tree Adventure with Hanuman Ji.' },
-          { heading: 'The Golden Leaf', body: "Aarav and Maya sit in the cool green forest. Chiku the squirrel finds a shiny golden leaf. 'It is the story of the bravest leap ever taken!'" },
-          { heading: 'Magic Stones Phonics', body: 'Read the magic stones to unlock the story! Can you find words that end in -est and -ight? Br-ave, L-eap, Fl-y, B-igg-est, M-ight, S-ing-ing.' },
-          { heading: "Maya's Map of Virtues", body: 'Mount Mainak → Focus!  |  Surasa → Wisdom!  |  Lankini → Courage!  Hanuman Ji used different powers for different problems!' },
-          { heading: 'Sequencing & Closing', body: 'Put the story in order 1–4! When you play outside, climb a little higher, and help a friend... You have the magic of Hanuman Ji in your heart, too!' }
-        ]
+        id: 'count-circle-1-5', category: 'Math & Counting', title: 'Count & Circle 1–5',
+        age: 'Ages 2–5', pages: '3 Printable Pages', emoji: '🔢',
+        skills: ['Counting', 'Number Sense'],
+        thumbBg: 'from-sky-50 via-indigo-50 to-white', thumbAccent: 'border-sky-500 text-indigo-950',
+        thumbSubtitle: 'Space Count Sheet',
+        samplePages: [{ heading: 'Count & Circle', body: '🚀 🚀 🚀 → Circle 3 • ⭐ ⭐ ⭐ ⭐ ⭐ → Circle 5.' }]
       },
       {
-        id: 'premium-quiet', category: 'Premium Bundle', title: 'Rainy Day Quiet-Time Activity Vault',
-        age: 'Ages 2–7', pages: '45 Printable PDF Pages', price: 12.99, emoji: '🌈',
-        skills: ['Logic', 'Scissor Skills', 'Focus'], coverGrad: 'from-emerald-400/35 to-cyan-500/20',
-        samplePages: [
-          { heading: 'Scissor Skills Paths', body: 'Safe wavy and zig-zag cutting strips for fine-motor mastery.' },
-          { heading: 'Spot-the-Difference', body: 'Calming woodland illustrations with 5 fun differences to find.' }
-        ]
+        id: 'cosmic-counting', category: 'Math & Counting', title: 'Cosmic Counting Kit',
+        age: 'Ages 3–6', pages: '28 Printable Pages', emoji: '🪐',
+        skills: ['1–20 Math', 'Ten-Frames'],
+        thumbBg: 'from-indigo-50 via-sky-50 to-white', thumbAccent: 'border-indigo-400 text-indigo-950',
+        thumbSubtitle: 'Numbers 1–20 Kit',
+        samplePages: [{ heading: 'Ten-Frames', body: 'Count planets, rockets, and aliens up to 20.' }]
       },
       {
-        id: 'premium-seasonal', category: 'Premium Bundle', title: 'Seasonal Wonder Activity Book',
-        age: 'Ages 4–7', pages: '55 Printable PDF Pages', price: 14.99, emoji: '📚',
-        skills: ['Reading', 'Crafts', 'Science'], coverGrad: 'from-rose-400/35 to-purple-500/20',
-        samplePages: [
-          { heading: 'Four Seasons Wheel', body: 'Cut, color, and pin a rotating wheel showing Spring, Summer, Autumn, and Winter.' },
-          { heading: 'Mini Science Journal', body: 'Track weather, leaves, and moon phases all year long!' }
-        ]
+        id: 'animals-homes', category: 'Habits & Coloring', title: 'Where Do Baby Animals Live?',
+        age: 'Ages 2–5', pages: '4 Printable Pages', emoji: '🐾',
+        skills: ['Matching', 'Vocabulary'],
+        thumbBg: 'from-teal-50 via-emerald-50 to-white', thumbAccent: 'border-teal-500 text-teal-950',
+        thumbSubtitle: 'Baby Animal Homes',
+        videoUrl: 'https://www.youtube.com/embed/sC6si2VKAg8?rel=0',
+        samplePages: [{ heading: 'Homes Match', body: 'Match each baby animal to its nest, cave, or pond.' }]
+      },
+      {
+        id: 'healthy-habits', category: 'Habits & Coloring', title: 'My Healthy Habits Star Chart',
+        age: 'Ages 2–7', pages: '2 Printable Pages', emoji: '🌟',
+        skills: ['Routines', 'Independence'],
+        thumbBg: 'from-emerald-50 via-teal-50 to-white', thumbAccent: 'border-emerald-500 text-emerald-950',
+        thumbSubtitle: '7-Day Star Chart',
+        videoUrl: 'https://www.youtube.com/embed/eG8TW7L3lFM?rel=0',
+        samplePages: [{ heading: '7-Day Tracker', body: 'Track handwashing, brushing teeth, and tidying up.' }]
+      },
+      {
+        id: 'symmetry-star', category: 'Habits & Coloring', title: 'Symmetry Star Coloring',
+        age: 'Ages 4–7', pages: '5 Printable Pages', emoji: '🎨',
+        skills: ['Art', 'Symmetry'],
+        thumbBg: 'from-purple-50 via-pink-50 to-white', thumbAccent: 'border-pink-400 text-purple-950',
+        thumbSubtitle: 'Coloring & Design',
+        samplePages: [{ heading: 'Wonder Planet', body: 'Draw rings, moons, and 5 stars around your planet.' }]
       }
     ];
 
     const FAQ_DATA = [
-      { q: 'Are these digital downloads or shipped books?', a: 'All printables are instant digital PDF downloads. You can print them as many times as you need for your family at home.' },
-      { q: 'Which age range is Little Wonder World designed for?', a: 'All activities and printables are standardized for Ages 2–7, with clear labels on each card so you can match your child’s stage.' },
-      { q: 'How do Wonder Stars work?', a: 'Stars start at 0 when you open the site and increase as your child completes tracing, counting, Balloon Pop, and Alphabet Train games.' },
-      { q: 'Is the site free of third-party ads?', a: 'Yes! There are zero banner ads or pop-up advertisements anywhere in Little Wonder World.' }
+      { q: 'Are all printables really free?', a: 'Yes! Every storybook and worksheet in the Printables Store is $0.00 to preview, save, and print.' },
+      { q: 'What ages are supported?', a: 'All activities and printables are standardized for Ages 2–7.' },
+      { q: 'Why do Wonder Stars start at 0?', a: 'All progress indicators start at 0 and stay synced between the header and Parent’s Corner.' }
     ];
 
     const POLICIES = {
-      about: {
-        title: 'About Little Wonder World & Contact',
-        body: `
-          <p><strong>Little Wonder World</strong> is an interactive learning and printable studio built for families with children aged 2–7.</p>
-          <p>We believe learning works best when joyful digital curiosity pairs naturally with hands-on, screen-free paper activities.</p>
-          <p><strong>Contact Us:</strong><br/>Email: <a href="mailto:hello@littlewonderworld.example" class="text-sky-300 underline">hello@littlewonderworld.example</a><br/>Response time: Typically within 1–2 business days.</p>
-        `
-      },
-      privacy: {
-        title: 'Privacy Policy',
-        body: `
-          <p>We take family privacy seriously. This demo storefront runs locally in your browser without collecting or transmitting children's personal data.</p>
-          <p><strong>Compliance Note:</strong> Before launching live payments, newsletters, or user accounts, we review all third-party services, consent flows, and data retention practices to ensure full compliance with applicable child-privacy regulations (such as COPPA/GDPR-K).</p>
-          <p>Newsletter signups require parent/guardian confirmation via checkbox.</p>
-        `
-      },
-      terms: {
-        title: 'Terms & Conditions',
-        body: `
-          <p>Printable PDF files downloaded or purchased from Little Wonder World are licensed for personal, non-commercial household use.</p>
-          <p>You may print unlimited copies for your own children, but please do not resell or redistribute the digital files.</p>
-        `
-      },
-      refund: {
-        title: 'Refund & Digital Download Policy',
-        body: `
-          <p>Because digital PDF products are delivered immediately, purchases are generally non-refundable once downloaded.</p>
-          <p>However, if you experience a technical issue or accidentally purchase the same bundle twice, please email <strong>hello@littlewonderworld.example</strong> within 14 days and we will gladly assist you.</p>
-        `
-      }
+      about: { title: 'About & Contact', body: '<p>Little Wonder World creates calm, ad-free interactive play and printable PDFs for ages 2–7. Contact: <strong>hello@littlewonderworld.example</strong>.</p>' },
+      privacy: { title: 'Privacy Policy', body: '<p>Privacy-First Design: No third-party ads or behavioral trackers. Newsletter signups require parent/guardian consent.</p>' },
+      terms: { title: 'Terms & Conditions', body: '<p>All free printables are licensed for personal household and classroom use.</p>' },
+      refund: { title: 'Refund & Download Policy', body: '<p>All catalog printables are free digital downloads; no payment or refund is required.</p>' }
     };
 
-    /* -----------------------------------------------------------------------
-       2. INIT & NAVIGATION
-    ----------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
       generateStarfield();
       renderAlphabetGrid();
@@ -1423,103 +1076,81 @@
       renderLibrary('All');
       initDoodleCanvas();
       renderStore('All');
-      renderCart();
       renderFAQ();
-      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('en-US', {
-        month: 'long', day: 'numeric', year: 'numeric'
-      });
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
       navigateTo('home');
     });
 
-    function navigateTo(viewName) {
-      state.currentView = viewName;
+    function navigateTo(view) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.remove('hidden');
-
+      document.getElementById(`view-${view}`).classList.remove('hidden');
       document.querySelectorAll('.nav-dest-btn').forEach(btn => {
-        const isMatch = btn.dataset.nav === viewName;
-        btn.classList.toggle('bg-amber-400', isMatch);
-        btn.classList.toggle('text-slate-950', isMatch);
-        btn.classList.toggle('text-slate-300', !isMatch);
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-amber-400', active);
+        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('text-slate-300', !active);
       });
-
-      if (viewName === 'play') setTimeout(resizeTracingCanvas, 40);
-      if (viewName === 'create') setTimeout(resizeDoodleCanvas, 40);
+      if (view === 'play') setTimeout(resizeTracingCanvas, 30);
+      if (view === 'create') setTimeout(resizeDoodleCanvas, 30);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function generateStarfield() {
-      const container = document.getElementById('starfield');
-      for (let i = 0; i < 60; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'star-dot';
-        const s = (Math.random() * 2.8 + 1.4).toFixed(1) + 'px';
-        dot.style.width = s; dot.style.height = s;
-        dot.style.left = (Math.random() * 100).toFixed(2) + '%';
-        dot.style.top = (Math.random() * 100).toFixed(2) + '%';
-        dot.style.setProperty('--dur', (Math.random() * 3 + 2).toFixed(1) + 's');
-        dot.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
-        container.appendChild(dot);
+      const c = document.getElementById('starfield');
+      for (let i = 0; i < 55; i++) {
+        const d = document.createElement('div');
+        d.className = 'star-dot';
+        const s = (Math.random() * 2.6 + 1.2).toFixed(1) + 'px';
+        d.style.width = s; d.style.height = s;
+        d.style.left = (Math.random() * 100).toFixed(2) + '%';
+        d.style.top = (Math.random() * 100).toFixed(2) + '%';
+        d.style.setProperty('--dur', (Math.random() * 3 + 2).toFixed(1) + 's');
+        c.appendChild(d);
       }
     }
 
-    /* -----------------------------------------------------------------------
-       3. AUDIO & SPEECH HELPERS
-    ----------------------------------------------------------------------- */
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
-
     function playSuccessChime() {
       try {
         const ctx = getAudioCtx();
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.07);
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.07);
           g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.07);
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.07 + 0.3);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.07);
-          osc.stop(ctx.currentTime + i * 0.07 + 0.32);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i * 0.07); o.stop(ctx.currentTime + i * 0.07 + 0.32);
         });
       } catch (e) {}
     }
-
     function playBoopSound() {
       try {
         const ctx = getAudioCtx();
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(220, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.22);
-        g.gain.setValueAtTime(0.14, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.25);
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(220, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.22);
+        g.gain.setValueAtTime(0.14, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
       } catch (e) {}
     }
-
     function playAnimalSynth(freqs) {
       try {
         const ctx = getAudioCtx();
         freqs.forEach((f, i) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.16);
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.16);
           g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.16);
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.2);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.16);
-          osc.stop(ctx.currentTime + i * 0.16 + 0.22);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i * 0.16); o.stop(ctx.currentTime + i * 0.16 + 0.22);
         });
       } catch (e) {}
     }
-
     function speakText(text) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -1529,36 +1160,26 @@
       }
     }
 
-    /* -----------------------------------------------------------------------
-       4. PLAY & LEARN: 5 GAMES
-    ----------------------------------------------------------------------- */
-    function switchPlaygroundTab(tabName) {
+    function switchPlaygroundTab(tab) {
       ['tracing', 'counting', 'animals', 'balloon', 'train'].forEach(t => {
-        const p = document.getElementById(`tab-panel-${t}`);
+        document.getElementById(`tab-panel-${t}`).classList.toggle('hidden', t !== tab);
         const b = document.getElementById(`tab-btn-${t}`);
-        if (t === tabName) {
-          p.classList.remove('hidden');
-          b.className = 'btn-wonder px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2';
-        } else {
-          p.classList.add('hidden');
-          b.className = 'btn-wonder px-5 py-3 rounded-2xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm flex items-center gap-2';
-        }
+        b.className = t === tab
+          ? 'btn-wonder px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2'
+          : 'btn-wonder px-5 py-3 rounded-2xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm flex items-center gap-2';
       });
-      if (tabName === 'tracing') setTimeout(resizeTracingCanvas, 30);
-      if (tabName === 'balloon') startBalloonGame();
-      if (tabName === 'train') initTrainGame();
+      if (tab === 'tracing') setTimeout(resizeTracingCanvas, 30);
+      if (tab === 'balloon') startBalloonGame();
+      if (tab === 'train') initTrainGame();
     }
 
-    /* Alphabet Tracing */
     function renderAlphabetGrid() {
       document.getElementById('alphabet-grid').innerHTML = ALPHABET_DATA.map((item, idx) => `
         <button onclick="selectLetter(${idx})" class="h-11 rounded-xl font-fredoka font-bold text-base transition flex items-center justify-center relative ${idx === state.currentLetterIndex ? 'bg-amber-400 text-slate-950 scale-105' : 'bg-slate-900 text-slate-200 hover:bg-slate-800 border border-slate-700'}">
-          ${item.letter}
-          ${state.tracedLetters.has(item.letter) ? '<span class="absolute -top-1 -right-1 text-[10px]">⭐</span>' : ''}
+          ${item.letter}${state.tracedLetters.has(item.letter) ? '<span class="absolute -top-1 -right-1 text-[10px]">⭐</span>' : ''}
         </button>
       `).join('');
     }
-
     function selectLetter(idx) {
       state.currentLetterIndex = idx;
       const item = ALPHABET_DATA[idx];
@@ -1567,10 +1188,8 @@
       document.getElementById('current-phonics-sound').textContent = `${item.sound} sound`;
       document.getElementById('current-letter-word').textContent = `${item.letter} is for ${item.word}`;
       document.getElementById('trace-celebration-banner').classList.add('hidden');
-      renderAlphabetGrid();
-      clearTracingCanvas();
+      renderAlphabetGrid(); clearTracingCanvas();
     }
-
     function speakCurrentLetter() {
       const item = ALPHABET_DATA[state.currentLetterIndex];
       speakText(`${item.letter}! ${item.letter} is for ${item.word}.`);
@@ -1580,91 +1199,65 @@
     function initTracingCanvas() {
       traceCanvas = document.getElementById('tracing-canvas');
       traceCtx = traceCanvas.getContext('2d');
-      const getPos = e => {
+      const pos = e => {
         const r = traceCanvas.getBoundingClientRect();
         return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top };
       };
-      const start = e => { e.preventDefault(); isTracing = true; lastTracePt = getPos(e); };
+      const start = e => { e.preventDefault(); isTracing = true; lastTracePt = pos(e); };
       const move = e => {
         if (!isTracing) return; e.preventDefault();
-        const pt = getPos(e);
-        traceCtx.strokeStyle = state.traceColor;
-        traceCtx.lineWidth = 14; traceCtx.lineCap = 'round'; traceCtx.lineJoin = 'round';
+        const pt = pos(e);
+        traceCtx.strokeStyle = state.traceColor; traceCtx.lineWidth = 14; traceCtx.lineCap = 'round'; traceCtx.lineJoin = 'round';
         traceCtx.beginPath(); traceCtx.moveTo(lastTracePt.x, lastTracePt.y); traceCtx.lineTo(pt.x, pt.y); traceCtx.stroke();
         lastTracePt = pt;
       };
       const end = () => { isTracing = false; };
-      traceCanvas.addEventListener('mousedown', start);
-      traceCanvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      traceCanvas.addEventListener('touchstart', start, { passive: false });
-      traceCanvas.addEventListener('touchmove', move, { passive: false });
-      traceCanvas.addEventListener('touchend', end);
+      traceCanvas.addEventListener('mousedown', start); traceCanvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      traceCanvas.addEventListener('touchstart', start, { passive: false }); traceCanvas.addEventListener('touchmove', move, { passive: false }); traceCanvas.addEventListener('touchend', end);
       window.addEventListener('resize', () => { resizeTracingCanvas(); resizeDoodleCanvas(); });
     }
-
     function resizeTracingCanvas() {
       if (!traceCanvas) return;
       const r = traceCanvas.parentElement.getBoundingClientRect();
       if (!r.width) return;
-      traceCanvas.width = r.width; traceCanvas.height = 300;
-      drawLetterGuide();
+      traceCanvas.width = r.width; traceCanvas.height = 300; drawLetterGuide();
     }
-
     function drawLetterGuide() {
       if (!traceCtx) return;
-      const w = traceCanvas.width, h = traceCanvas.height;
+      const w = traceCanvas.width, h = traceCanvas.height, item = ALPHABET_DATA[state.currentLetterIndex];
       traceCtx.clearRect(0, 0, w, h);
-      const item = ALPHABET_DATA[state.currentLetterIndex];
       traceCtx.save();
       traceCtx.font = `700 ${Math.min(w * 0.34, 175)}px Fredoka, sans-serif`;
       traceCtx.textAlign = 'center'; traceCtx.textBaseline = 'middle';
-      traceCtx.fillStyle = 'rgba(148,163,184,0.14)';
-      traceCtx.fillText(`${item.letter} ${item.lower}`, w / 2, h / 2 + 8);
-      traceCtx.strokeStyle = 'rgba(251,191,36,0.65)';
-      traceCtx.lineWidth = 3; traceCtx.setLineDash([7, 7]);
+      traceCtx.fillStyle = 'rgba(148,163,184,0.14)'; traceCtx.fillText(`${item.letter} ${item.lower}`, w / 2, h / 2 + 8);
+      traceCtx.strokeStyle = 'rgba(251,191,36,0.65)'; traceCtx.lineWidth = 3; traceCtx.setLineDash([7, 7]);
       traceCtx.strokeText(`${item.letter} ${item.lower}`, w / 2, h / 2 + 8);
       traceCtx.restore();
     }
-
     function clearTracingCanvas() { drawLetterGuide(); }
     function setTraceColor(hex, btn) {
       state.traceColor = hex;
       document.querySelectorAll('.trace-color-btn').forEach(b => b.classList.remove('ring-2', 'ring-white', 'scale-110'));
       if (btn) btn.classList.add('ring-2', 'ring-white', 'scale-110');
     }
-
     function completeTracingLetter() {
       const item = ALPHABET_DATA[state.currentLetterIndex];
-      if (!state.tracedLetters.has(item.letter)) {
-        state.tracedLetters.add(item.letter);
-        addStars(1);
-      }
+      if (!state.tracedLetters.has(item.letter)) { state.tracedLetters.add(item.letter); addStars(1); }
       document.getElementById('traced-count-badge').textContent = state.tracedLetters.size;
       document.getElementById('parent-stat-letters').textContent = `${state.tracedLetters.size} / 26`;
       document.getElementById('trace-celebration-banner').classList.remove('hidden');
-      renderAlphabetGrid();
-      playSuccessChime();
-      spawnConfetti(window.innerWidth * 0.6, window.innerHeight * 0.5);
+      renderAlphabetGrid(); playSuccessChime(); spawnConfetti(window.innerWidth * 0.6, window.innerHeight * 0.5);
     }
-
     function nextTracingLetter() { selectLetter((state.currentLetterIndex + 1) % ALPHABET_DATA.length); }
 
-    /* Counting Adventure */
-    const COUNTING_THEMES = [
-      { emoji: '⭐', name: 'glowing stars' }, { emoji: '🚀', name: 'space rockets' },
-      { emoji: '🦉', name: 'sleepy owls' }, { emoji: '🪐', name: 'ringed planets' }
-    ];
-
+    const COUNTING_THEMES = [{ emoji: '⭐', name: 'glowing stars' }, { emoji: '🚀', name: 'space rockets' }, { emoji: '🦉', name: 'sleepy owls' }, { emoji: '🪐', name: 'ringed planets' }];
     function initCountingGame() {
       const target = Math.floor(Math.random() * 10) + 1;
       const theme = COUNTING_THEMES[Math.floor(Math.random() * COUNTING_THEMES.length)];
       state.countingTarget = target;
       document.getElementById('counting-question-text').textContent = `How many ${theme.name} do you see?`;
       document.getElementById('counting-feedback').textContent = '';
-
-      const arena = document.getElementById('counting-arena');
-      arena.innerHTML = '';
+      const arena = document.getElementById('counting-arena'); arena.innerHTML = '';
       for (let i = 0; i < target; i++) {
         const b = document.createElement('button');
         b.className = 'text-4xl sm:text-5xl p-3 rounded-2xl bg-slate-900 border border-slate-700 hover:scale-125 transition';
@@ -1672,70 +1265,51 @@
         b.onclick = () => { b.classList.add('ring-2', 'ring-amber-400'); speakText(`${i + 1}`); };
         arena.appendChild(b);
       }
-
       const opts = new Set([target]);
       while (opts.size < 4) opts.add(Math.floor(Math.random() * 10) + 1);
       document.getElementById('counting-options').innerHTML = Array.from(opts).sort(() => Math.random() - 0.5).map(n => `
         <button onclick="checkCountingAnswer(${n}, this)" class="btn-wonder w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-white font-fredoka text-2xl sm:text-3xl font-bold">${n}</button>
       `).join('');
     }
-
     function checkCountingAnswer(chosen, btn) {
       const fb = document.getElementById('counting-feedback');
       if (chosen === state.countingTarget) {
-        state.countingStreak++; state.countingScore += 10;
-        addStars(1);
+        state.countingStreak++; state.countingScore += 10; addStars(1);
         document.getElementById('counting-streak').textContent = state.countingStreak;
         document.getElementById('counting-score').textContent = state.countingScore;
         document.getElementById('parent-stat-counting').textContent = `${state.countingScore} pts`;
-        fb.textContent = `🎉 Yay! ${state.countingTarget}! +1 Wonder Star!`;
-        fb.className = 'h-7 font-fredoka text-lg font-semibold text-emerald-400';
-        playSuccessChime();
-        const r = btn.getBoundingClientRect();
-        spawnConfetti(r.left + r.width / 2, r.top);
+        fb.textContent = `🎉 Yay! ${state.countingTarget}! +1 Wonder Star!`; fb.className = 'h-7 font-fredoka text-lg font-semibold text-emerald-400';
+        playSuccessChime(); const r = btn.getBoundingClientRect(); spawnConfetti(r.left + r.width / 2, r.top);
         setTimeout(initCountingGame, 1200);
       } else {
-        state.countingStreak = 0;
-        document.getElementById('counting-streak').textContent = 0;
-        fb.textContent = `Try tapping each object to count together!`;
-        fb.className = 'h-7 font-fredoka text-lg font-semibold text-rose-400';
+        state.countingStreak = 0; document.getElementById('counting-streak').textContent = 0;
+        fb.textContent = 'Try tapping each object to count together!'; fb.className = 'h-7 font-fredoka text-lg font-semibold text-rose-400';
         playBoopSound();
       }
     }
 
-    /* Animal Soundboard */
     function renderAnimalCards() {
       document.getElementById('animal-cards-grid').innerHTML = ANIMALS_DATA.map((a, idx) => `
         <div onclick="triggerAnimalCard(${idx})" class="cursor-pointer bg-slate-900/90 hover:bg-slate-800 border-2 ${a.color} rounded-2xl p-5 transition flex flex-col gap-2">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="text-4xl">${a.emoji}</span>
-              <div><h3 class="font-fredoka text-lg font-bold">${a.name}</h3><span class="text-xs font-extrabold text-amber-300">"${a.soundText}"</span></div>
-            </div>
+            <div class="flex items-center gap-3"><span class="text-4xl">${a.emoji}</span><div><h3 class="font-fredoka text-lg font-bold">${a.name}</h3><span class="text-xs font-extrabold text-amber-300">"${a.soundText}"</span></div></div>
             <i class="fa-solid fa-volume-high text-sky-400"></i>
           </div>
           <p class="text-xs sm:text-sm text-slate-300">${a.fact}</p>
         </div>
       `).join('');
     }
-
     function triggerAnimalCard(idx) {
       const a = ANIMALS_DATA[idx];
       document.getElementById('animal-now-playing').innerHTML = `<i class="fa-solid fa-volume-high text-amber-400 mr-1"></i> ${a.emoji} ${a.name}: "${a.soundText}"`;
-      playAnimalSynth(a.freq);
-      speakText(`${a.name} says ${a.soundText}. ${a.fact}`);
+      playAnimalSynth(a.freq); speakText(`${a.name} says ${a.soundText}. ${a.fact}`);
     }
 
-    /* Balloon Pop */
     let balloonScore = 0, balloonTarget = 'A', balloonTimer = null;
     function startBalloonGame() {
-      const arena = document.getElementById('balloonArena');
-      arena.innerHTML = ''; balloonScore = 0;
-      document.getElementById('balloonScore').textContent = 0;
-      pickBalloonTarget();
-      clearInterval(balloonTimer);
-      spawnBalloon();
-      balloonTimer = setInterval(spawnBalloon, 1400);
+      const arena = document.getElementById('balloonArena'); arena.innerHTML = ''; balloonScore = 0;
+      document.getElementById('balloonScore').textContent = 0; pickBalloonTarget();
+      clearInterval(balloonTimer); spawnBalloon(); balloonTimer = setInterval(spawnBalloon, 1400);
     }
     function pickBalloonTarget() {
       balloonTarget = ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)].letter;
@@ -1744,29 +1318,21 @@
     function spawnBalloon() {
       const arena = document.getElementById('balloonArena');
       if (!arena || arena.offsetParent === null) return;
-      const b = document.createElement('div');
-      b.className = 'balloon-tile';
+      const b = document.createElement('div'); b.className = 'balloon-tile';
       const l = Math.random() < 0.45 ? balloonTarget : ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)].letter;
       const cols = ['#FB7185', '#38BDF8', '#FBBF24', '#34D399', '#C084FC'];
-      b.textContent = l;
-      b.style.backgroundColor = cols[Math.floor(Math.random() * cols.length)];
-      b.style.left = `${Math.floor(Math.random() * 80) + 6}%`;
-      b.style.animationDuration = `${(Math.random() * 1.4 + 4).toFixed(1)}s`;
+      b.textContent = l; b.style.backgroundColor = cols[Math.floor(Math.random() * cols.length)];
+      b.style.left = `${Math.floor(Math.random() * 80) + 6}%`; b.style.animationDuration = `${(Math.random() * 1.4 + 4).toFixed(1)}s`;
       b.onpointerdown = () => {
         if (l === balloonTarget) {
-          balloonScore++; addStars(1);
-          document.getElementById('balloonScore').textContent = balloonScore;
-          playSuccessChime();
-          const r = b.getBoundingClientRect();
-          spawnConfetti(r.left + 25, r.top + 25);
+          balloonScore++; addStars(1); document.getElementById('balloonScore').textContent = balloonScore;
+          playSuccessChime(); const r = b.getBoundingClientRect(); spawnConfetti(r.left + 25, r.top + 25);
           b.remove(); pickBalloonTarget();
         } else { playBoopSound(); b.style.opacity = '0.4'; }
       };
-      b.addEventListener('animationend', () => b.remove());
-      arena.appendChild(b);
+      b.addEventListener('animationend', () => b.remove()); arena.appendChild(b);
     }
 
-    /* Alphabet Train */
     let trainScore = 0, trainSeq = [], trainMissing = 0;
     function initTrainGame() {
       const s = Math.floor(Math.random() * 23);
@@ -1778,7 +1344,6 @@
           <span class="text-2xl sm:text-3xl font-bold text-white">${i === trainMissing ? '❓' : c}</span>
         </div>
       `).join('');
-
       const ans = trainSeq[trainMissing];
       const opts = [ans, ...ALPHABET_DATA.map(x => x.letter).filter(l => l !== ans).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
       document.getElementById('trainChoicesContainer').innerHTML = opts.map(l => `
@@ -1789,20 +1354,15 @@
     function checkTrainAnswer(ch, ans) {
       const fb = document.getElementById('trainFeedback');
       if (ch === ans) {
-        trainScore++; addStars(1);
-        document.getElementById('trainScore').textContent = trainScore;
-        fb.textContent = `Choo-choo! ${ans} connects the train! +1 Star!`;
-        fb.className = 'h-7 font-fredoka text-lg font-semibold text-emerald-400';
-        playSuccessChime();
-        setTimeout(initTrainGame, 1200);
+        trainScore++; addStars(1); document.getElementById('trainScore').textContent = trainScore;
+        fb.textContent = `Choo-choo! ${ans} connects the train! +1 Star!`; fb.className = 'h-7 font-fredoka text-lg font-semibold text-emerald-400';
+        playSuccessChime(); setTimeout(initTrainGame, 1200);
       } else {
-        fb.textContent = 'Not quite! Check the ABC order.';
-        fb.className = 'h-7 font-fredoka text-lg font-semibold text-rose-400';
+        fb.textContent = 'Not quite! Check the ABC order.'; fb.className = 'h-7 font-fredoka text-lg font-semibold text-rose-400';
         playBoopSound();
       }
     }
 
-    /* Filterable Learning Library */
     function filterLibrary(cat, btn) {
       if (btn) {
         document.querySelectorAll('.lib-filter-btn').forEach(b => b.className = 'lib-filter-btn px-3.5 py-2 rounded-xl font-fredoka text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700');
@@ -1825,356 +1385,210 @@
                 </div>
               </div>
               <h3 class="font-fredoka text-xl font-bold text-white">${act.title}</h3>
-              <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">${act.desc}</p>
+              <p class="text-sm text-slate-400 mt-1.5">${act.desc}</p>
             </div>
-            <button onclick="openActivityModal(${idx})" class="btn-wonder w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-sky-300 font-bold text-sm border border-sky-400/30">
-              <i class="fa-solid fa-book-open mr-1.5"></i> Preview Mini-Lesson
-            </button>
+            <button onclick="openActivityModal(${idx})" class="btn-wonder w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-sky-300 font-bold text-sm border border-sky-400/30">Preview Lesson</button>
           </div>
         `;
       }).join('');
     }
 
-    /* -----------------------------------------------------------------------
-       5. CREATE & EXPLORE: DOODLE PAD & STICKER BOARD
-    ----------------------------------------------------------------------- */
     let doodleCanvas, doodleCtx, isDoodling = false, lastDoodlePt = null;
     function initDoodleCanvas() {
-      doodleCanvas = document.getElementById('doodle-canvas');
-      doodleCtx = doodleCanvas.getContext('2d');
-      const pos = e => {
-        const r = doodleCanvas.getBoundingClientRect();
-        return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top };
-      };
+      doodleCanvas = document.getElementById('doodle-canvas'); doodleCtx = doodleCanvas.getContext('2d');
+      const pos = e => { const r = doodleCanvas.getBoundingClientRect(); return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top }; };
       const start = e => { e.preventDefault(); isDoodling = true; lastDoodlePt = pos(e); };
-      const move = e => {
-        if (!isDoodling) return; e.preventDefault();
-        const pt = pos(e);
-        doodleCtx.strokeStyle = state.doodleColor; doodleCtx.lineWidth = state.doodleSize;
-        doodleCtx.lineCap = 'round'; doodleCtx.lineJoin = 'round';
-        doodleCtx.beginPath(); doodleCtx.moveTo(lastDoodlePt.x, lastDoodlePt.y); doodleCtx.lineTo(pt.x, pt.y); doodleCtx.stroke();
-        lastDoodlePt = pt;
-      };
+      const move = e => { if (!isDoodling) return; e.preventDefault(); const pt = pos(e); doodleCtx.strokeStyle = state.doodleColor; doodleCtx.lineWidth = state.doodleSize; doodleCtx.lineCap = 'round'; doodleCtx.lineJoin = 'round'; doodleCtx.beginPath(); doodleCtx.moveTo(lastDoodlePt.x, lastDoodlePt.y); doodleCtx.lineTo(pt.x, pt.y); doodleCtx.stroke(); lastDoodlePt = pt; };
       const end = () => { isDoodling = false; };
-      doodleCanvas.addEventListener('mousedown', start);
-      doodleCanvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      doodleCanvas.addEventListener('touchstart', start, { passive: false });
-      doodleCanvas.addEventListener('touchmove', move, { passive: false });
-      doodleCanvas.addEventListener('touchend', end);
+      doodleCanvas.addEventListener('mousedown', start); doodleCanvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      doodleCanvas.addEventListener('touchstart', start, { passive: false }); doodleCanvas.addEventListener('touchmove', move, { passive: false }); doodleCanvas.addEventListener('touchend', end);
     }
     function resizeDoodleCanvas() {
-      if (!doodleCanvas) return;
-      const r = doodleCanvas.parentElement.getBoundingClientRect();
-      if (!r.width) return;
-      doodleCanvas.width = r.width; doodleCanvas.height = 300;
-      clearDoodleCanvas();
+      if (!doodleCanvas) return; const r = doodleCanvas.parentElement.getBoundingClientRect(); if (!r.width) return;
+      doodleCanvas.width = r.width; doodleCanvas.height = 300; clearDoodleCanvas();
     }
     function setDoodleColor(c) { state.doodleColor = c; }
     function setDoodleSize(v) { state.doodleSize = Number(v); document.getElementById('brush-size-val').textContent = `${v}px`; }
-    function clearDoodleCanvas() {
-      if (!doodleCtx) return;
-      doodleCtx.fillStyle = '#090E1A';
-      doodleCtx.fillRect(0, 0, doodleCanvas.width, doodleCanvas.height);
-    }
+    function clearDoodleCanvas() { if (!doodleCtx) return; doodleCtx.fillStyle = '#090E1A'; doodleCtx.fillRect(0, 0, doodleCanvas.width, doodleCanvas.height); }
     function loadDoodleTemplate(type) {
-      clearDoodleCanvas();
-      const w = doodleCanvas.width, h = doodleCanvas.height;
+      clearDoodleCanvas(); const w = doodleCanvas.width, h = doodleCanvas.height;
       doodleCtx.save(); doodleCtx.strokeStyle = 'rgba(248,250,252,0.45)'; doodleCtx.lineWidth = 3; doodleCtx.setLineDash([6, 6]);
       if (type === 'star') {
-        const cx = w/2, cy = h/2, spikes = 5, outer = 95, inner = 42;
-        let rot = Math.PI/2*3, step = Math.PI/spikes;
+        const cx = w/2, cy = h/2, spikes = 5, outer = 95, inner = 42; let rot = Math.PI/2*3, step = Math.PI/spikes;
         doodleCtx.beginPath(); doodleCtx.moveTo(cx, cy - outer);
-        for (let i = 0; i < spikes; i++) {
-          doodleCtx.lineTo(cx + Math.cos(rot)*outer, cy + Math.sin(rot)*outer); rot += step;
-          doodleCtx.lineTo(cx + Math.cos(rot)*inner, cy + Math.sin(rot)*inner); rot += step;
-        }
+        for (let i = 0; i < spikes; i++) { doodleCtx.lineTo(cx + Math.cos(rot)*outer, cy + Math.sin(rot)*outer); rot += step; doodleCtx.lineTo(cx + Math.cos(rot)*inner, cy + Math.sin(rot)*inner); rot += step; }
         doodleCtx.closePath(); doodleCtx.stroke();
       } else if (type === 'rocket') {
         const cx = w/2, cy = h/2;
-        doodleCtx.beginPath();
-        doodleCtx.moveTo(cx, cy - 95);
-        doodleCtx.quadraticCurveTo(cx + 55, cy - 20, cx + 35, cy + 65);
-        doodleCtx.lineTo(cx - 35, cy + 65);
-        doodleCtx.quadraticCurveTo(cx - 55, cy - 20, cx, cy - 95);
-        doodleCtx.stroke();
+        doodleCtx.beginPath(); doodleCtx.moveTo(cx, cy - 95); doodleCtx.quadraticCurveTo(cx + 55, cy - 20, cx + 35, cy + 65); doodleCtx.lineTo(cx - 35, cy + 65); doodleCtx.quadraticCurveTo(cx - 55, cy - 20, cx, cy - 95); doodleCtx.stroke();
         doodleCtx.beginPath(); doodleCtx.arc(cx, cy - 15, 18, 0, Math.PI*2); doodleCtx.stroke();
       }
-      doodleCtx.restore();
-      showToast(`Loaded ${type} template!`);
+      doodleCtx.restore(); showToast(`Loaded ${type} template!`);
     }
     function downloadDoodle() {
-      const a = document.createElement('a');
-      a.download = 'little-wonder-artwork.png';
-      a.href = doodleCanvas.toDataURL('image/png');
-      a.click();
-      addStars(1);
-      showToast('Artwork saved! +1 Wonder Star 🌟');
+      const a = document.createElement('a'); a.download = 'little-wonder-artwork.png'; a.href = doodleCanvas.toDataURL('image/png'); a.click();
+      addStars(1); showToast('Artwork saved! +1 Wonder Star 🌟');
     }
 
     function addStickerToBoard(emoji) {
-      const b = document.getElementById('sticker-board-canvas');
-      const h = document.getElementById('sticker-board-hint');
+      const b = document.getElementById('sticker-board-canvas'), h = document.getElementById('sticker-board-hint');
       if (h) h.classList.add('hidden');
-      const s = document.createElement('button');
-      s.textContent = emoji;
+      const s = document.createElement('button'); s.textContent = emoji;
       s.className = 'absolute text-4xl sm:text-5xl animate-pop hover:scale-125 transition';
-      s.style.left = `${10 + Math.random() * 78}%`;
-      s.style.top = `${12 + Math.random() * 68}%`;
+      s.style.left = `${10 + Math.random() * 78}%`; s.style.top = `${12 + Math.random() * 68}%`;
       s.onclick = () => { playSuccessChime(); const r = s.getBoundingClientRect(); spawnConfetti(r.left + 20, r.top + 20); };
-      b.appendChild(s);
-      playSuccessChime();
+      b.appendChild(s); playSuccessChime();
     }
     function clearStickerBoard() {
-      document.getElementById('sticker-board-canvas').innerHTML = `<p id="sticker-board-hint" class="text-slate-500 font-fredoka text-lg pointer-events-none">Tap stickers above to decorate your night sky! ✨</p>`;
+      document.getElementById('sticker-board-canvas').innerHTML = '<p id="sticker-board-hint" class="text-slate-500 font-fredoka text-lg pointer-events-none">Tap stickers above to decorate your night sky! ✨</p>';
     }
 
-    /* -----------------------------------------------------------------------
-       6. PRINTABLES STORE, MODALS, CART & CHECKOUT
-    ----------------------------------------------------------------------- */
     function filterStore(cat, btn) {
       state.storeFilter = cat;
       if (btn) {
         document.querySelectorAll('.store-filter-btn').forEach(b => b.className = 'store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700');
-        btn.className = 'store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-rose-400 text-slate-950 shadow';
+        btn.className = 'store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-emerald-400 text-slate-950 shadow';
       }
       renderStore(cat);
     }
-
     function renderStore(cat) {
       const list = cat === 'All' ? STORE_PRODUCTS : STORE_PRODUCTS.filter(p => p.category === cat);
-      document.getElementById('store-products-grid').innerHTML = list.map(p => {
-        const badgeClass = p.category === 'Free' ? 'bg-emerald-400 text-slate-950' : p.category === 'Starter Pack' ? 'bg-sky-400 text-slate-950' : 'bg-amber-400 text-slate-950';
-        const priceLabel = p.price === 0 ? 'FREE ($0.00)' : `$${p.price.toFixed(2)}`;
-        return `
-          <div class="wonder-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <!-- Attractive Cover Block -->
-              <div class="h-36 bg-gradient-to-br ${p.coverGrad} border-b border-slate-800 p-4 flex flex-col justify-between relative">
-                <span class="self-start px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase ${badgeClass}">${p.category}</span>
-                <div class="flex items-end justify-between">
-                  <span class="text-5xl drop-shadow">${p.emoji}</span>
-                  ${p.videoUrl ? `<button onclick="openVideoModal('${p.title}', '${p.videoUrl}')" class="px-2.5 py-1 rounded-xl bg-slate-950/80 text-sky-300 text-xs font-bold hover:bg-sky-400 hover:text-slate-950 transition"><i class="fa-solid fa-play mr-1"></i>Watch Video</button>` : ''}
+      document.getElementById('store-products-grid').innerHTML = list.map(p => `
+        <div class="wonder-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-slate-900/90 p-4 border-b border-slate-800 flex flex-col items-center relative">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-400 text-slate-950">FREE $0</span>
+              ${p.videoUrl ? `<button onclick="openVideoModal('${p.title}', '${p.videoUrl}')" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-slate-950/90 text-sky-300 text-[10px] font-bold hover:bg-sky-400 hover:text-slate-950"><i class="fa-solid fa-play mr-1"></i>Video</button>` : ''}
+              <button onclick="openProductPreview('${p.id}')" class="w-36 h-44 rounded-lg bg-gradient-to-b ${p.thumbBg} border-2 ${p.thumbAccent} shadow-xl p-2.5 flex flex-col justify-between text-center transform hover:scale-105 transition mt-2">
+                <div class="text-[8px] font-extrabold uppercase opacity-75 border-b border-current/20 pb-1">Little Wonder World</div>
+                <div class="space-y-1">
+                  <div class="text-3xl leading-none">${p.emoji}</div>
+                  <div class="font-fredoka text-[11px] font-bold leading-tight">${p.title}</div>
+                  <div class="text-[8px] font-bold opacity-80">${p.thumbSubtitle}</div>
                 </div>
-              </div>
-
-              <!-- Card Details -->
-              <div class="p-5 space-y-2.5">
-                <h3 class="font-fredoka text-lg font-bold text-white leading-snug">${p.title}</h3>
-                <div class="flex flex-wrap gap-2 text-[11px] font-bold text-sky-300">
-                  <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${p.age}</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${p.pages}</span>
-                </div>
-                ${p.desc ? `<p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${p.desc}</p>` : ''}
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${p.skills.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-semibold">${s}</span>`).join('')}
-                </div>
-              </div>
+                <div class="text-[7px] font-bold opacity-75 border-t border-dashed border-current/30 pt-1">${p.age} • ${p.pages.replace(' Printable Pages', 'p')}</div>
+              </button>
             </div>
-
-            <div class="p-5 pt-0 space-y-3">
-              <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
-                <span class="text-[11px] uppercase font-bold text-slate-400">PDF Download</span>
-                <span class="font-fredoka text-xl font-bold ${p.price === 0 ? 'text-emerald-400' : 'text-amber-400'}">${priceLabel}</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="openProductPreview('${p.id}')" class="btn-wonder py-2.5 px-2 rounded-xl bg-slate-800 text-sky-300 border border-sky-400/30 font-bold text-xs">
-                  <i class="fa-solid fa-eye mr-1"></i>Sample Preview
-                </button>
-                ${p.price === 0
-                  ? `<button onclick="downloadFreeProduct('${p.id}')" class="btn-wonder py-2.5 px-2 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs"><i class="fa-solid fa-download mr-1"></i>Download Free</button>`
-                  : `<button onclick="addToCart('${p.id}')" class="btn-wonder py-2.5 px-2 rounded-xl bg-rose-400 text-slate-950 font-bold text-xs"><i class="fa-solid fa-cart-plus mr-1"></i>Add to Cart</button>`
-                }
-              </div>
+            <div class="p-4 space-y-2">
+              <div class="text-[10px] font-extrabold uppercase text-sky-300">${p.category}</div>
+              <h3 class="font-fredoka text-base font-bold text-white leading-snug">${p.title}</h3>
+              <div class="flex flex-wrap gap-1">${p.skills.map(s => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-semibold">${s}</span>`).join('')}</div>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="p-4 pt-0 space-y-2">
+            <button onclick="openProductPreview('${p.id}')" class="btn-wonder w-full py-2.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs"><i class="fa-solid fa-book-open mr-1"></i>Preview Full Document</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="downloadProductToDevice('${p.id}')" class="btn-wonder py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold text-[11px]"><i class="fa-solid fa-download mr-1"></i>Save File</button>
+              <button onclick="printProductAsPDF('${p.id}')" class="btn-wonder py-2 rounded-xl bg-slate-800 text-amber-300 border border-amber-400/35 font-bold text-[11px]"><i class="fa-solid fa-print mr-1"></i>Print PDF</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
-    let modalPages = [];
+    let modalPages = [], isViewAllMode = false;
     function openProductPreview(id) {
-      const p = STORE_PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      modalPages = p.samplePages; state.flipbookPageIdx = 0;
-      document.getElementById('modal-badge').textContent = `${p.category} • ${p.age}`;
+      const p = STORE_PRODUCTS.find(x => x.id === id); if (!p) return;
+      modalPages = p.samplePages; state.flipbookPageIdx = 0; isViewAllMode = false;
+      document.getElementById('modal-badge').textContent = `FREE • ${p.category} • ${p.age}`;
       document.getElementById('modal-title').textContent = `${p.emoji} ${p.title}`;
-      const actBtn = document.getElementById('modal-action-btn');
-      actBtn.classList.remove('hidden');
-      if (p.price === 0) {
-        actBtn.textContent = 'Download Free';
-        actBtn.onclick = () => { downloadFreeProduct(p.id); closeFlipbookModal(); };
-      } else {
-        actBtn.textContent = `Add to Cart — $${p.price.toFixed(2)}`;
-        actBtn.onclick = () => { addToCart(p.id); closeFlipbookModal(); };
-      }
-      renderFlipbookPage();
+      const viewAllBtn = document.getElementById('modal-view-all-btn');
+      viewAllBtn.classList.remove('hidden');
+      viewAllBtn.innerHTML = `<i class="fa-solid fa-table-cells mr-1.5"></i>View All ${modalPages.length} Pages`;
+      document.getElementById('modal-single-view').classList.remove('hidden');
+      document.getElementById('modal-all-pages-view').classList.add('hidden');
+      document.getElementById('modal-nav-buttons').classList.remove('hidden');
+      const printBtn = document.getElementById('modal-print-btn'); printBtn.classList.remove('hidden'); printBtn.onclick = () => printProductAsPDF(p.id);
+      const actBtn = document.getElementById('modal-action-btn'); actBtn.classList.remove('hidden'); actBtn.innerHTML = '<i class="fa-solid fa-download mr-1.5"></i>Save to Device'; actBtn.onclick = () => downloadProductToDevice(p.id);
+      renderFlipbookPage(); renderPageStrip();
       document.getElementById('flipbook-modal').classList.remove('hidden');
     }
-
     function openActivityModal(idx) {
-      const a = LIBRARY_ACTIVITIES[idx];
-      modalPages = a.pages; state.flipbookPageIdx = 0;
+      const a = LIBRARY_ACTIVITIES[idx]; modalPages = a.pages; state.flipbookPageIdx = 0; isViewAllMode = false;
       document.getElementById('modal-badge').textContent = `${a.age} • ${a.subject}`;
       document.getElementById('modal-title').textContent = `${a.emoji} ${a.title}`;
+      document.getElementById('modal-view-all-btn').classList.add('hidden');
+      document.getElementById('modal-print-btn').classList.add('hidden');
       document.getElementById('modal-action-btn').classList.add('hidden');
-      renderFlipbookPage();
+      document.getElementById('modal-single-view').classList.remove('hidden');
+      document.getElementById('modal-all-pages-view').classList.add('hidden');
+      document.getElementById('modal-nav-buttons').classList.remove('hidden');
+      renderFlipbookPage(); renderPageStrip();
       document.getElementById('flipbook-modal').classList.remove('hidden');
     }
-
     function renderFlipbookPage() {
       const pg = modalPages[state.flipbookPageIdx];
       document.getElementById('modal-page-indicator').textContent = `Page ${state.flipbookPageIdx + 1} of ${modalPages.length}`;
       document.getElementById('modal-page-content').innerHTML = `
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider mb-3">
-            <i class="fa-solid fa-book-open"></i> Storybook Sample Page
-          </div>
-          <h4 class="font-fredoka text-2xl font-bold text-slate-900 leading-snug">${pg.heading}</h4>
-          <p class="text-base sm:text-lg text-slate-700 mt-4 leading-relaxed font-semibold">${pg.body}</p>
-        </div>
-        <div class="pt-4 mt-6 border-t-2 border-dashed border-amber-200 flex items-center justify-between text-xs text-slate-500 font-bold">
-          <span>★ Little Wonder World • Screen-Free PDF</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Page ${state.flipbookPageIdx + 1} of ${modalPages.length}</span>
-        </div>
+        <div><div class="text-xs font-extrabold uppercase text-indigo-700 mb-2">Document Page ${state.flipbookPageIdx + 1}</div><h4 class="font-fredoka text-2xl font-bold text-slate-900">${pg.heading}</h4><p class="text-base sm:text-lg text-slate-700 mt-4 leading-relaxed font-semibold">${pg.body}</p></div>
+        <div class="pt-4 mt-6 border-t-2 border-dashed border-amber-200 flex justify-between text-xs text-slate-500 font-bold"><span>★ Free Printable Sheet</span><span>Page ${state.flipbookPageIdx + 1} / ${modalPages.length}</span></div>
       `;
     }
-    function changeFlipbookPage(d) { state.flipbookPageIdx = (state.flipbookPageIdx + d + modalPages.length) % modalPages.length; renderFlipbookPage(); }
+    function renderPageStrip() {
+      document.getElementById('modal-page-strip').innerHTML = modalPages.map((_, i) => `
+        <button onclick="jumpToFlipbookPage(${i})" class="px-3 py-1 rounded-lg text-xs font-bold shrink-0 ${i === state.flipbookPageIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">P${i + 1}</button>
+      `).join('');
+    }
+    function jumpToFlipbookPage(i) { state.flipbookPageIdx = i; renderFlipbookPage(); renderPageStrip(); }
+    function changeFlipbookPage(d) { state.flipbookPageIdx = (state.flipbookPageIdx + d + modalPages.length) % modalPages.length; renderFlipbookPage(); renderPageStrip(); }
+    function toggleViewAllPages() {
+      isViewAllMode = !isViewAllMode;
+      const s = document.getElementById('modal-single-view'), a = document.getElementById('modal-all-pages-view'), n = document.getElementById('modal-nav-buttons'), b = document.getElementById('modal-view-all-btn');
+      if (isViewAllMode) {
+        a.innerHTML = modalPages.map((pg, i) => `<div class="bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 rounded-2xl p-6 border-4 border-amber-300"><div class="text-[11px] font-extrabold uppercase text-indigo-700">Page ${i + 1}</div><h4 class="font-fredoka text-xl font-bold">${pg.heading}</h4><p class="text-sm sm:text-base text-slate-700 mt-2 font-semibold">${pg.body}</p></div>`).join('');
+        s.classList.add('hidden'); n.classList.add('hidden'); a.classList.remove('hidden'); b.innerHTML = '<i class="fa-solid fa-book-open mr-1.5"></i>Single Page View';
+      } else {
+        a.classList.add('hidden'); s.classList.remove('hidden'); n.classList.remove('hidden'); b.innerHTML = `<i class="fa-solid fa-table-cells mr-1.5"></i>View All ${modalPages.length} Pages`;
+      }
+    }
     function closeFlipbookModal() { document.getElementById('flipbook-modal').classList.add('hidden'); }
 
-    function downloadFreeProduct(id) {
-      const p = STORE_PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      playSuccessChime();
-      showToast(`Downloading free sample: "${p.title}"! 🎉`);
+    function downloadProductToDevice(id) {
+      const p = STORE_PRODUCTS.find(x => x.id === id); if (!p) return;
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${p.title}</title></head><body style="font-family:sans-serif;max-width:820px;margin:0 auto;padding:24px;">${p.samplePages.map((pg, i) => `<div style="page-break-after:always;border:4px solid #fbbf24;border-radius:16px;padding:32px;margin-bottom:20px;"><div style="font-size:12px;color:#4f46e5;font-weight:bold;">${p.title} • Page ${i+1}</div><h2>${pg.heading}</h2><p style="font-size:18px;line-height:1.6;">${pg.body}</p></div>`).join('')}</body></html>`;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `${id}.html`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      playSuccessChime(); showToast(`Saved "${p.title}" to your device!`);
+    }
+    function printProductAsPDF(id) {
+      const p = STORE_PRODUCTS.find(x => x.id === id); if (!p) return;
+      const pa = document.getElementById('printable-area');
+      pa.innerHTML = `<div style="width:100%;max-width:780px;">${p.samplePages.map((pg, i) => `<div style="border:3px solid #fbbf24;border-radius:16px;padding:24px;margin-bottom:18px;background:#fff;page-break-inside:avoid;"><div style="font-size:11px;font-weight:bold;color:#4f46e5;">${p.title} • Page ${i+1}</div><h3 style="font-size:20px;margin:8px 0;">${pg.heading}</h3><p style="font-size:15px;">${pg.body}</p></div>`).join('')}</div>`;
+      pa.classList.remove('hidden'); window.print(); pa.classList.add('hidden');
     }
 
-    /* Video Modal */
-    function openVideoModal(title, url) {
-      document.getElementById('video-modal-title').textContent = title;
-      document.getElementById('video-modal-iframe').src = url;
-      document.getElementById('video-modal').classList.remove('hidden');
-    }
-    function closeVideoModal() {
-      document.getElementById('video-modal-iframe').src = '';
-      document.getElementById('video-modal').classList.add('hidden');
-    }
+    function openVideoModal(title, url) { document.getElementById('video-modal-title').textContent = title; document.getElementById('video-modal-iframe').src = url; document.getElementById('video-modal').classList.remove('hidden'); }
+    function closeVideoModal() { document.getElementById('video-modal-iframe').src = ''; document.getElementById('video-modal').classList.add('hidden'); }
 
-    /* Cart & End-to-End Checkout */
-    function toggleCart(open) {
-      document.getElementById('cart-overlay').classList.toggle('hidden', !open);
-      document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
-    }
-    function addToCart(id) {
-      const p = STORE_PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      const ex = state.cart.find(i => i.id === id);
-      if (ex) ex.qty++; else state.cart.push({ ...p, qty: 1 });
-      renderCart(); playSuccessChime();
-      showToast(`Added "${p.title}" to cart!`);
-    }
-    function updateCartQty(id, d) {
-      const i = state.cart.find(x => x.id === id);
-      if (!i) return;
-      i.qty += d;
-      if (i.qty <= 0) state.cart = state.cart.filter(x => x.id !== id);
-      renderCart();
-    }
-    function applyPromoCode() {
-      if (document.getElementById('promo-code-input').value.trim().toUpperCase() === 'WONDER20') {
-        state.promoApplied = true; renderCart(); playSuccessChime();
-        showToast('WONDER20 applied — 20% off!');
-      } else showToast('Try code WONDER20 for 20% off!');
-    }
-    function renderCart() {
-      const c = document.getElementById('cart-items-container');
-      document.getElementById('cart-badge').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
-      if (!state.cart.length) {
-        c.innerHTML = `<div class="text-center py-16 text-slate-400"><div class="text-5xl mb-3">🧺</div><p class="font-fredoka text-lg">Your cart is empty</p></div>`;
-      } else {
-        c.innerHTML = state.cart.map(i => `
-          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3"><span class="text-3xl">${i.emoji}</span><div><h4 class="font-fredoka font-bold text-sm">${i.title}</h4><span class="text-xs text-amber-400 font-bold">$${(i.price*i.qty).toFixed(2)}</span></div></div>
-            <div class="flex items-center gap-2">
-              <button onclick="updateCartQty('${i.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">-</button>
-              <span class="text-sm font-bold w-4 text-center">${i.qty}</span>
-              <button onclick="updateCartQty('${i.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">+</button>
-            </div>
-          </div>
-        `).join('');
-      }
-      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const disc = state.promoApplied ? sub * 0.2 : 0;
-      document.getElementById('cart-subtotal').textContent = `$${sub.toFixed(2)}`;
-      document.getElementById('cart-discount-row').classList.toggle('hidden', !(state.promoApplied && sub > 0));
-      document.getElementById('cart-discount').textContent = `-$${disc.toFixed(2)}`;
-      document.getElementById('cart-total').textContent = `$${(sub - disc).toFixed(2)}`;
-    }
-    function checkoutCart() {
-      if (!state.cart.length) { showToast('Add a Starter Pack or Bundle first!'); return; }
-      const dl = document.getElementById('checkout-download-list');
-      dl.innerHTML = state.cart.map(i => `
-        <div class="flex items-center justify-between gap-2 text-sm">
-          <span class="truncate font-bold text-white">${i.emoji} ${i.title}</span>
-          <button onclick="showToast('Downloaded ${i.title} PDF!')" class="px-3 py-1 rounded-lg bg-emerald-400/20 text-emerald-300 text-xs font-bold hover:bg-emerald-400 hover:text-slate-950 transition shrink-0">Download PDF</button>
-        </div>
-      `).join('');
-      state.cart = []; state.promoApplied = false;
-      renderCart(); toggleCart(false); addStars(5);
-      playSuccessChime(); spawnConfetti(window.innerWidth/2, window.innerHeight/2);
-      document.getElementById('checkout-modal').classList.remove('hidden');
-    }
-    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
-
-    /* -----------------------------------------------------------------------
-       7. PARENT'S CORNER: CERTIFICATE, FAQ, POLICIES & NEWSLETTER
-    ----------------------------------------------------------------------- */
     function updateCertificate() {
       document.getElementById('cert-preview-name').textContent = document.getElementById('cert-child-name').value.trim() || 'Super Explorer';
       document.getElementById('cert-preview-award').textContent = document.getElementById('cert-award-title').value;
     }
     function printCertificate() {
-      const pa = document.getElementById('printable-area');
-      pa.innerHTML = document.getElementById('certificate-card').outerHTML;
-      pa.classList.remove('hidden');
-      window.print();
-      pa.classList.add('hidden');
+      const pa = document.getElementById('printable-area'); pa.innerHTML = document.getElementById('certificate-card').outerHTML;
+      pa.classList.remove('hidden'); window.print(); pa.classList.add('hidden');
     }
+
     function renderFAQ() {
       document.getElementById('faq-container').innerHTML = FAQ_DATA.map((f, i) => `
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full text-left px-5 py-3.5 font-fredoka font-bold text-sm sm:text-base flex items-center justify-between text-white">
-            <span>${f.q}</span>
-            <i class="fa-solid fa-chevron-down text-sky-400 text-xs ml-3"></i>
-          </button>
-          <div class="${i === 0 ? '' : 'hidden'} px-5 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">${f.a}</div>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full text-left px-5 py-3.5 font-fredoka font-bold text-sm flex items-center justify-between text-white"><span>${f.q}</span><i class="fa-solid fa-chevron-down text-sky-400 text-xs"></i></button>
+          <div class="${i === 0 ? '' : 'hidden'} px-5 pb-4 text-sm text-slate-300 border-t border-slate-800/60 pt-3">${f.a}</div>
         </div>
       `).join('');
     }
-    function openPolicyModal(key) {
-      const p = POLICIES[key];
-      if (!p) return;
-      document.getElementById('policy-modal-title').textContent = p.title;
-      document.getElementById('policy-modal-body').innerHTML = p.body;
-      document.getElementById('policy-modal').classList.remove('hidden');
-    }
+    function openPolicyModal(k) { const p = POLICIES[k]; if (!p) return; document.getElementById('policy-modal-title').textContent = p.title; document.getElementById('policy-modal-body').innerHTML = p.body; document.getElementById('policy-modal').classList.remove('hidden'); }
     function closePolicyModal() { document.getElementById('policy-modal').classList.add('hidden'); }
 
     function handleNewsletterSubmit(e) {
       e.preventDefault();
-      if (!document.getElementById('newsletter-consent').checked) {
-        showToast('Please confirm parent/guardian consent first.');
-        return;
-      }
-      document.getElementById('newsletter-email').value = '';
-      document.getElementById('newsletter-consent').checked = false;
-      addStars(2); playSuccessChime();
-      showToast('Subscribed with parental consent! +2 Wonder Stars 🌟');
+      if (!document.getElementById('newsletter-consent').checked) { showToast('Please check parent/guardian consent.'); return; }
+      document.getElementById('newsletter-email').value = ''; document.getElementById('newsletter-consent').checked = false;
+      addStars(2); playSuccessChime(); showToast('Subscribed with parental consent! +2 Wonder Stars 🌟');
     }
 
-    /* -----------------------------------------------------------------------
-       8. STARS, CONFETTI & TOASTS
-    ----------------------------------------------------------------------- */
     function addStars(n) {
       state.stars += n;
       document.getElementById('header-stars-count').textContent = state.stars;
@@ -2183,24 +1597,18 @@
     function spawnConfetti(ox, oy) {
       const cols = ['#FBBF24', '#38BDF8', '#FB7185', '#34D399', '#C084FC'];
       for (let i = 0; i < 20; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti-piece';
-        el.style.left = `${ox}px`; el.style.top = `${oy}px`;
-        el.style.backgroundColor = cols[i % cols.length];
+        const el = document.createElement('div'); el.className = 'confetti-piece';
+        el.style.left = `${ox}px`; el.style.top = `${oy}px`; el.style.backgroundColor = cols[i % cols.length];
         const a = (Math.PI * 2 * i) / 20, v = 55 + Math.random() * 100;
-        el.style.setProperty('--tx', `${Math.cos(a)*v}px`);
-        el.style.setProperty('--ty', `${Math.sin(a)*v + 70}px`);
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1600);
+        el.style.setProperty('--tx', `${Math.cos(a)*v}px`); el.style.setProperty('--ty', `${Math.sin(a)*v + 70}px`);
+        document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
       }
     }
     function showToast(msg) {
-      const c = document.getElementById('toast-container');
-      const t = document.createElement('div');
+      const c = document.getElementById('toast-container'), t = document.createElement('div');
       t.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900 border border-amber-400/60 text-white text-sm font-bold shadow-2xl animate-pop flex items-center gap-2';
       t.innerHTML = `<i class="fa-solid fa-sparkles text-amber-400"></i><span>${msg}</span>`;
-      c.appendChild(t);
-      setTimeout(() => t.remove(), 3200);
+      c.appendChild(t); setTimeout(() => t.remove(), 3200);
     }
   </script>
 </body>
