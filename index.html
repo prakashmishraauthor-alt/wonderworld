@@ -809,10 +809,10 @@
 
     <!-- Store Category Tabs -->
     <div class="flex flex-wrap justify-center gap-2.5">
-      <button onclick="filterStore('All', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-rose-400 text-slate-950 shadow">All Products (8)</button>
-      <button onclick="filterStore('Free', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Free (4)</button>
-      <button onclick="filterStore('Starter Pack', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Starter Packs (2)</button>
-      <button onclick="filterStore('Premium Bundle', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Premium Bundles (2)</button>
+      <button onclick="filterStore('All', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-rose-400 text-slate-950 shadow">All Products (11)</button>
+      <button onclick="filterStore('Free', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Free (5)</button>
+      <button onclick="filterStore('Starter Pack', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Starter Packs (3)</button>
+      <button onclick="filterStore('Premium Bundle', this)" class="store-filter-btn px-5 py-2.5 rounded-2xl font-fredoka text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">Premium Bundles (3)</button>
     </div>
 
     <!-- Product Cards Grid -->
@@ -1035,10 +1035,10 @@
       </button>
       <div class="flex items-center gap-3 mb-3">
         <span id="modal-badge" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase">Sample Preview</span>
-        <span id="modal-page-indicator" class="text-xs font-bold text-slate-400">Page 1 of 2</span>
+        <span id="modal-page-indicator" class="text-xs font-bold text-slate-400">Page 1 of 5</span>
       </div>
       <h3 id="modal-title" class="font-fredoka text-2xl font-bold text-white mb-4"></h3>
-      <div id="modal-page-content" class="bg-white text-slate-900 rounded-2xl p-6 min-h-[220px] border-4 border-sky-300 shadow-inner flex flex-col justify-between"></div>
+      <div id="modal-page-content" class="bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 rounded-3xl p-6 sm:p-8 min-h-[240px] border-4 border-amber-300 shadow-inner flex flex-col justify-between"></div>
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <button onclick="changeFlipbookPage(-1)" class="btn-wonder px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-sm">
@@ -1248,7 +1248,21 @@
     ];
 
     const STORE_PRODUCTS = [
-      // FREE (4)
+      // FREE (5)
+      {
+        id: 'free-tia-bobo', category: 'Free', title: "Tia & Bobo's Great Nature Adventure",
+        age: 'Ages 3–6', pages: '14 Printable Pages', price: 0, emoji: '🌳🐘',
+        skills: ['Nature Awareness', 'Early Reading', 'Counting', 'Eco-Habits'],
+        coverGrad: 'from-emerald-600/40 to-green-800/30',
+        desc: 'Join Tia and Bobo as Nature Detectives! Explore the Banyan tree, weaver birds, pond fish, how Neem seeds grow, weather & seasons, a Nature Detective quiz, the magic word S-O-I-L, and a Green Planet Promise.',
+        samplePages: [
+          { heading: 'Cover: Nature Detective Adventure!', body: "Tia & Bobo's Great Nature Adventure! Are you ready to be a Nature Detective?" },
+          { heading: 'The Forest & Banyan Tree', body: 'Tia and Bobo walk into the green forest. Look at the big Banyan tree! The roots hang down like swings. Can you see the squirrel?' },
+          { heading: 'Growing Plants', body: 'Tia plants a tiny Neem seed in the soft soil. It needs water and warm sunshine to grow big and strong.' },
+          { heading: 'Nature Detective Quiz', body: '1. What color was the tiny seed?  2. Who was swinging on the Banyan roots?  3. What do plants need to grow?' },
+          { heading: 'Our Green Planet Promise', body: '"I promise to love the trees, care for the animals, and keep our planet clean and green!"' }
+        ]
+      },
       {
         id: 'free-animals', category: 'Free', title: 'Where Do Baby Animals Live?',
         age: 'Ages 2–5', pages: '4 Printable Pages', price: 0, emoji: '🐾',
@@ -1288,7 +1302,21 @@
           { heading: 'Apple & Bear Maze', body: 'Follow the gentle curve to help Bear reach the Apples!' }
         ]
       },
-      // STARTER PACKS (2)
+      // STARTER PACKS (3)
+      {
+        id: 'starter-my-first-abc', category: 'Starter Pack', title: 'My First Alphabet Adventure (Preschool Pack)',
+        age: 'Ages 3–5', pages: '27 Printable Pages', price: 7.99, emoji: '🔤🍎',
+        skills: ['Alphabet A–Z', 'Phonics Sounds', 'Letter Tracing', 'Vocabulary'],
+        coverGrad: 'from-amber-400/40 to-rose-500/30',
+        desc: 'A colourful A–Z learning workbook: Look, Say, Trace, Find & Colour! Every letter from A (Apple, Ant, Alligator) to Z (Zebra, Zoo, Zipper) includes big & little letter tracing, 3 picture words, letter-circling play, and a drawing box.',
+        samplePages: [
+          { heading: 'Cover: A–Z Learning Workbook', body: 'My First Alphabet Adventure! A colourful A–Z learning workbook — Look • Say • Trace • Find • Colour. For little learners Ages 3–5.' },
+          { heading: 'Letter A — Apple', body: "A is for Apple! Trace A a. Look, Say & Remember: Apple, Ant, Alligator. Let's Play: Circle A in A B a M A S & draw your own picture." },
+          { heading: 'Letter B — Butterfly', body: 'B is for Butterfly! Trace B b. Look, Say & Remember: Butterfly, Ball, Banana. Circle B in B B b M B S.' },
+          { heading: 'Letter M — Monkey', body: 'M is for Monkey! Trace M m. Look, Say & Remember: Monkey, Moon, Mango.' },
+          { heading: 'Letter Z — Zebra', body: 'Z is for Zebra! Trace Z z. Look, Say & Remember: Zebra, Zoo, Zipper.' }
+        ]
+      },
       {
         id: 'starter-abc', category: 'Starter Pack', title: 'Starry Alphabet & Tracing Mega-Pack',
         age: 'Ages 3–6', pages: '32 Printable PDF Pages', price: 9.99, emoji: '🚀',
@@ -1307,7 +1335,21 @@
           { heading: 'Alien Ten-Frames', body: 'Visual counting practice that builds strong number sense.' }
         ]
       },
-      // PREMIUM BUNDLES (2)
+      // PREMIUM BUNDLES (3)
+      {
+        id: 'premium-hanuman-courage', category: 'Premium Bundle', title: 'The Great Leap of Courage (Hanuman Ji)',
+        age: 'Ages 4–7', pages: '12 Printable Pages', price: 9.99, emoji: '🏔️✨',
+        skills: ['Courage & Focus', 'Phonics (-est / -ight)', 'Emotional Compass', 'Story Sequencing'],
+        coverGrad: 'from-amber-500/40 to-indigo-700/40',
+        desc: "Aarav, Maya, and Chiku the squirrel discover a golden leaf telling the story of Hanuman Ji's bravest leap across the ocean! Includes phonics magic stones (-est & -ight), Maya's Map of Virtues, and a 1–4 story sequencing activity.",
+        samplePages: [
+          { heading: 'Cover: A Banyan Tree Adventure', body: 'The Great Leap of Courage — A Banyan Tree Adventure with Hanuman Ji.' },
+          { heading: 'The Golden Leaf', body: "Aarav and Maya sit in the cool green forest. Chiku the squirrel finds a shiny golden leaf. 'It is the story of the bravest leap ever taken!'" },
+          { heading: 'Magic Stones Phonics', body: 'Read the magic stones to unlock the story! Can you find words that end in -est and -ight? Br-ave, L-eap, Fl-y, B-igg-est, M-ight, S-ing-ing.' },
+          { heading: "Maya's Map of Virtues", body: 'Mount Mainak → Focus!  |  Surasa → Wisdom!  |  Lankini → Courage!  Hanuman Ji used different powers for different problems!' },
+          { heading: 'Sequencing & Closing', body: 'Put the story in order 1–4! When you play outside, climb a little higher, and help a friend... You have the magic of Hanuman Ji in your heart, too!' }
+        ]
+      },
       {
         id: 'premium-quiet', category: 'Premium Bundle', title: 'Rainy Day Quiet-Time Activity Vault',
         age: 'Ages 2–7', pages: '45 Printable PDF Pages', price: 12.99, emoji: '🌈',
@@ -1923,6 +1965,7 @@
                   <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${p.age}</span>
                   <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${p.pages}</span>
                 </div>
+                ${p.desc ? `<p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${p.desc}</p>` : ''}
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   ${p.skills.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-semibold">${s}</span>`).join('')}
                 </div>
@@ -1984,12 +2027,15 @@
       document.getElementById('modal-page-indicator').textContent = `Page ${state.flipbookPageIdx + 1} of ${modalPages.length}`;
       document.getElementById('modal-page-content').innerHTML = `
         <div>
-          <div class="text-xs font-extrabold uppercase text-indigo-600 mb-1">Little Wonder World Preview</div>
-          <h4 class="font-fredoka text-xl font-bold text-slate-900">${pg.heading}</h4>
-          <p class="text-base text-slate-700 mt-4 leading-relaxed">${pg.body}</p>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-book-open"></i> Storybook Sample Page
+          </div>
+          <h4 class="font-fredoka text-2xl font-bold text-slate-900 leading-snug">${pg.heading}</h4>
+          <p class="text-base sm:text-lg text-slate-700 mt-4 leading-relaxed font-semibold">${pg.body}</p>
         </div>
-        <div class="pt-4 border-t border-slate-200 flex justify-between text-xs text-slate-400 font-bold">
-          <span>Screen-Free Printable</span><span>Page ${state.flipbookPageIdx + 1}</span>
+        <div class="pt-4 mt-6 border-t-2 border-dashed border-amber-200 flex items-center justify-between text-xs text-slate-500 font-bold">
+          <span>★ Little Wonder World • Screen-Free PDF</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Page ${state.flipbookPageIdx + 1} of ${modalPages.length}</span>
         </div>
       `;
     }
